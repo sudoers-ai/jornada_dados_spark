@@ -48,13 +48,14 @@ O Spark leu os mesmos dados que mataram o pandas, com os mesmos ~2 GB somados no
 executores, e terminou. **Por que coube?** Escreva, com suas palavras, a diferença
 entre "carregar tudo na memória" e "processar em pedaços (partições)".
 
-## 📺 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-A base é o curso [Montando Data Lake / Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI):
-
-- [01 - O dia a dia do engenheiro de dados](https://www.youtube.com/watch?v=_gsOhpSoBwQ&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI)
-- [03 - Ecossistema Hadoop (de onde vem o processamento distribuído)](https://www.youtube.com/watch?v=POWd8nSVXt0&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI)
-- [02 - Data Lake](https://www.youtube.com/watch?v=QnKoXtrKfgs&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI)
+- [Grandes Dados  O Gargalo da Sua Máquina Explicado](https://www.youtube.com/shorts/fvLcETEyRyE) — corte rápido
+- [01 - O dia a dia do engenheiro de dados](https://www.youtube.com/watch?v=_gsOhpSoBwQ)
+- [03 - Ecossistema Hadoop - Sudoers](https://www.youtube.com/watch?v=POWd8nSVXt0)
+- [02 - DataLake - Sudoers](https://www.youtube.com/watch?v=QnKoXtrKfgs)
+<!-- videos:fim -->
 
 ## Travou?
 

@@ -34,12 +34,6 @@ A conferência confere a causa que você apontou. Só a certa passa.
 Escreva, em duas linhas, como você **descartou** as hipóteses erradas: que número
 do diário mostrou que elas não eram o gargalo?
 
-## 📺 Aulas
-
-Diagnóstico de execução e tuning não têm um vídeo próprio no canal. Siga pelo
-roteiro, pela interface do Spark e pelo
-[guia de tuning do Spark](https://spark.apache.org/docs/latest/sql-performance-tuning.html).
-
 ## Travou?
 
 `make gabarito e=8` grava a causa certa. Só use depois de medir.

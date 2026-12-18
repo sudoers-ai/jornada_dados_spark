@@ -197,12 +197,29 @@ cenarios/   os chamados do dia a dia       docs/  material de apoio
 
 ---
 
-## 📺 Aulas
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
 
-A base é o curso [Montando Data Lake / Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI)
-e o [do Transacional ao Big Data](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT). Cada roteiro indica os vídeos da sua
-etapa. O canal ainda **não** tem vídeos dedicados ao Spark em si (stages, shuffle,
-AQE, skew, tuning): essas etapas seguem pelo roteiro e pela interface do Spark.
+Cortes rápidos sobre processamento distribuído.
+
+**Processamento distribuído em 1 minuto**
+
+- [Processamento Distribuído  A Nova Locomotiva da Humanidade](https://www.youtube.com/shorts/o0Tqy5DgRT0)
+- [Processamento de Dados  A Revolução Inesperada!](https://www.youtube.com/shorts/0UpuMBhJvbg)
+- [Web 2 0 e Processamento Distribuído  A Nova Era da Informação](https://www.youtube.com/shorts/BHZKU7glXS4)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+A base da disciplina são os cursos [Montando Data Lake / Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) e [do Transacional ao Big Data](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT). Aulas mais longas, para quem quer ir além da trilha.
+
+**Data lake e big data**
+
+- [Curso Data Lake para engenheiro de Dados](https://www.youtube.com/watch?v=mqGvqTOYmkI)
+- [Zonas Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk)
+- [Aula 17 -  Data Lake vs  DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube: isso ajuda e incentiva o trabalho.
 

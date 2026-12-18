@@ -34,10 +34,11 @@ Parquet (sem espalhar um por partição).
 O resumo tem 6 linhas (6 meses). Quantos arquivos faria sentido gravar? E para uma
 tabela de 50 milhões de linhas, um arquivo só ainda seria boa ideia? Explique.
 
-## 📺 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-Catalyst, Tungsten e AQE não têm um vídeo próprio no canal. Siga pelo roteiro e
-pela [documentação do AQE](https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution).
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg) — corte rápido
+<!-- videos:fim -->
 
 ## Travou?
 

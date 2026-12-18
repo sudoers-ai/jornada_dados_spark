@@ -17,3 +17,9 @@
 3. Confira: `make conferir c=j1`
 
 Não mude a conta: o número tem que continuar o mesmo. Mude só como a saída é gravada.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Engenharia de Dados  Domine o Armazenamento Distribuído!](https://www.youtube.com/shorts/Mih933R15Qc) — corte rápido
+<!-- videos:fim -->

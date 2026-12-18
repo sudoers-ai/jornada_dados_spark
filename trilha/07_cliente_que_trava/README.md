@@ -36,11 +36,6 @@ certa. A conferência ainda mostra, do diário, o quanto a maior task leu em rel
 Rode primeiro uma versão **sem** o sal e olhe, na interface, a duração das tasks do
 stride pesado. Depois rode a sua versão. Anote o antes e o depois da maior task.
 
-## 📺 Aulas
-
-Data skew e salting não têm um vídeo próprio no canal. Siga pelo roteiro e pela
-interface do Spark (procure a task que demora muito mais que a mediana).
-
 ## Travou?
 
 `make gabarito e=7` roda o job pronto, já com o tratamento de skew.

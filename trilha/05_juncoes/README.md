@@ -33,10 +33,11 @@ A dimensão tem 20 mil linhas e os eventos, milhões. Por que mandar a dimensão
 inteira para cada executor sai **mais barato** que embaralhar os eventos? E até que
 tamanho da dimensão isso compensa?
 
-## 📺 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-Estratégias de junção (broadcast × sort-merge) não têm um vídeo próprio no canal.
-Siga pelo roteiro e pela interface do Spark (olhe o plano: `BroadcastHashJoin`).
+- [Curso de SQL Básico 19 - Fazendo Join's](https://www.youtube.com/watch?v=HuS5hTzjzTI)
+<!-- videos:fim -->
 
 ## Travou?
 

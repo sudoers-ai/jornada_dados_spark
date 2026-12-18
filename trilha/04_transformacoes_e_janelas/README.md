@@ -38,10 +38,12 @@ soma da coluna `soma_eventos_7d` tem um valor certo e conhecido.
 `rowsBetween(-6, 0)` conta **7 linhas**, não 7 dias de calendário. Se um cliente
 ficar 3 dias sem nenhum evento, esses dias entram na janela? Por quê?
 
-## 📺 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-Transformações, agregações e janelas no Spark ainda não têm um vídeo próprio no
-canal. Siga pelo roteiro e pela [documentação de funções de janela](https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-window.html).
+- [Curso de SQL Básico 22 - Window Function](https://www.youtube.com/watch?v=Crspo97jZno)
+- [Curso de SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk)
+<!-- videos:fim -->
 
 ## Travou?
 

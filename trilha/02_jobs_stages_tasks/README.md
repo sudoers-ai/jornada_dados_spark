@@ -37,10 +37,11 @@ tem uma task por arquivo de dia. Se o seu número bate, você leu o diário cert
 A leitura teve uma task por arquivo. **Por quê?** E se os 180 arquivos fossem um
 só, muito grande — quantas tasks a leitura teria? Escreva a sua hipótese.
 
-## 📺 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-Esta etapa é sobre a interface e o modelo de execução do Spark. O canal ainda não
-tem um vídeo só sobre isso — siga pelo roteiro e pela interface.
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg) — corte rápido
+<!-- videos:fim -->
 
 ## Travou?
 
