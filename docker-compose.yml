@@ -49,7 +49,7 @@ services:
       - "127.0.0.1:${PORTA_MASTER:-9320}:8080"
     volumes:
       - ./:/app
-      - ./ferramentas/.passwd:/etc/passwd:ro
+      - ${PASSWD_ARQ:-./ferramentas/.passwd}:/etc/passwd:ro
     working_dir: /app
     networks: [spark_net]
     healthcheck:
@@ -79,7 +79,7 @@ services:
       SPARK_WORKER_OPTS: "-Dspark.worker.cleanup.enabled=true -Dspark.worker.cleanup.interval=600 -Dspark.worker.cleanup.appDataTtl=3600"
     volumes:
       - ./:/app
-      - ./ferramentas/.passwd:/etc/passwd:ro
+      - ${PASSWD_ARQ:-./ferramentas/.passwd}:/etc/passwd:ro
     working_dir: /app
     networks: [spark_net]
     depends_on:
@@ -112,7 +112,7 @@ services:
       SPARK_WORKER_OPTS: "-Dspark.worker.cleanup.enabled=true -Dspark.worker.cleanup.interval=600 -Dspark.worker.cleanup.appDataTtl=3600"
     volumes:
       - ./:/app
-      - ./ferramentas/.passwd:/etc/passwd:ro
+      - ${PASSWD_ARQ:-./ferramentas/.passwd}:/etc/passwd:ro
     working_dir: /app
     networks: [spark_net]
     depends_on:
@@ -154,7 +154,7 @@ services:
       - --LabApp.default_url=/lab/tree/trilha
     volumes:
       - ./:/app
-      - ./ferramentas/.passwd:/etc/passwd:ro
+      - ${PASSWD_ARQ:-./ferramentas/.passwd}:/etc/passwd:ro
       - momento:/momento:ro
     working_dir: /app
     networks: [spark_net]
@@ -192,7 +192,7 @@ services:
       SPARK_SUBMIT: /usr/local/lib/python3.11/site-packages/pyspark/bin/spark-submit
     volumes:
       - ./:/app
-      - ./ferramentas/.passwd:/etc/passwd:ro
+      - ${PASSWD_ARQ:-./ferramentas/.passwd}:/etc/passwd:ro
     working_dir: /app
     networks: [spark_net]
     mem_limit: 1g
@@ -216,7 +216,7 @@ services:
       SPARK_DAEMON_MEMORY: 512m
     volumes:
       - ./:/app
-      - ./ferramentas/.passwd:/etc/passwd:ro
+      - ${PASSWD_ARQ:-./ferramentas/.passwd}:/etc/passwd:ro
     working_dir: /app
     networks: [spark_net]
     ports:

@@ -31,8 +31,10 @@ export UID := $(shell id -u)
 export GID := $(shell id -g)
 
 # o Spark precisa que o UID dos containers exista em /etc/passwd (no runner e
-# 1001, fora da imagem): geramos ferramentas/.passwd e o montamos no compose.
-$(shell RUNUID=$(UID) RUNGID=$(GID) bash scripts/passwd.sh 2>/dev/null)
+# 1001, fora da imagem). Com UID 1000 vale ferramentas/.passwd (versionado);
+# com outro UID o scripts/passwd.sh gera ferramentas/.passwd.local. O erro dele
+# aparece na tela (nao e engolido); sem resposta, o compose cai no padrao.
+export PASSWD_ARQ := $(shell RUNUID=$(UID) RUNGID=$(GID) bash scripts/passwd.sh)
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_MASTER PORTA_JUPYTER PORTA_UI PORTA_HISTORICO
@@ -166,7 +168,14 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 # -------------------------------------------------------- provas (publico/privado)
 # A etapa 3 (para_parquet) e pre-requisito do chamado p2 (le dados/parquet): a
 # prova aplica a trilha de referencia dessa etapa antes de abrir os chamados.
-testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@[ "$$CI" = "true" ] || [ "$$SIM" = "1" ] || { \
+	  echo ""; \
+	  echo "  Este teste apaga o seu trabalho: refaz por cima a saída da etapa 3 (dados/parquet/eventos)"; \
+	  echo "  e apaga as pastas dos seus chamados em saida/."; \
+	  echo "  Para rodar mesmo assim: SIM=1 make testar-sem-solucao"; \
+	  echo ""; exit 1; }
+	@$(MAKE) --no-print-directory subir
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py --so-reprova
 	@$(PY) -m liga.gabarito 3
