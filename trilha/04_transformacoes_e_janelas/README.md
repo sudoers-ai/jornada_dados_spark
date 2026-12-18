@@ -1,0 +1,48 @@
+# Etapa 4 — Transformações e janelas
+
+> ⬅️ [Anterior](../03_ler_e_escrever/README.md) · Próxima: [5. Junções](../05_juncoes/README.md)
+
+O antifraude precisa de **features**: números que resumem o comportamento recente
+de cada cliente. Uma delas é a soma dos eventos nos **7 últimos dias** de cada
+cliente — uma **função de janela** (window function).
+
+## O que você vai fazer
+
+Em `jobs/features.py`, a partir dos eventos por cliente e dia, calcule
+`soma_eventos_7d`: a soma de `eventos` nas 7 últimas linhas (dias) do cliente,
+ordenadas por data. Grave em `saida/features` as colunas `id_pessoa`, `dia`,
+`eventos`, `soma_eventos_7d`.
+
+```bash
+make job j=features
+```
+
+Dica:
+```python
+from pyspark.sql.window import Window
+janela = Window.partitionBy("id_pessoa").orderBy("dia").rowsBetween(-6, 0)
+F.sum("eventos").over(janela)
+```
+
+## ✅ A prova
+
+```bash
+make conferir e=4
+```
+
+A soma de `eventos` não pode mudar (a janela não cria nem apaga eventos), e a
+soma da coluna `soma_eventos_7d` tem um valor certo e conhecido.
+
+## 🧠 Sua vez
+
+`rowsBetween(-6, 0)` conta **7 linhas**, não 7 dias de calendário. Se um cliente
+ficar 3 dias sem nenhum evento, esses dias entram na janela? Por quê?
+
+## 📺 Aulas
+
+Transformações, agregações e janelas no Spark ainda não têm um vídeo próprio no
+canal. Siga pelo roteiro e pela [documentação de funções de janela](https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-window.html).
+
+## Travou?
+
+`make gabarito e=4` roda o job pronto.

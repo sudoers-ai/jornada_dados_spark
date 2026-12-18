@@ -1,0 +1,210 @@
+# ⚡ Liga Sudoers — Processamento distribuído com Spark
+
+> Parte da **Jornada de Dados**. Em
+> [`jornada_dados_ml`](https://github.com/sudoers-ai/jornada_dados_ml) o antifraude
+> vira um modelo. Aqui o assunto é **antes disso**: a Liga cresceu, e o job noturno
+> que prepara os dados do antifraude não cabe mais na memória de uma máquina.
+>
+> Este repositório é **autocontido**: não depende de nenhum outro. Você só precisa
+> de Docker e `make`.
+
+Você é engenheiro(a) de dados na Liga Sudoers. O job que resume o clickstream
+morre por memória todo fim de mês. Você vai reescrevê-lo em **Spark**, rodando num
+**cluster** (um master e dois workers), e aprender a ler, medir e consertar jobs
+distribuídos.
+
+---
+
+## 🎯 O que você vai aprender
+
+| Conceito | A pergunta que ele responde |
+|---|---|
+| **Processamento distribuído** | "Por que cabe no Spark o que não cabe no pandas?" |
+| **Jobs, stages e tasks** | "O que o Spark fez, por baixo, quando rodei meu job?" |
+| **Parquet e partições** | "Como ler menos bytes da próxima vez?" |
+| **Funções de janela** | "Como calcular o comportamento recente de cada cliente?" |
+| **Junções** (broadcast × sort-merge) | "Como juntar sem um embaralhamento caro?" |
+| **Shuffle, cache e AQE** | "O que o Spark ajusta sozinho, e o que é comigo?" |
+| **Data skew** | "Por que uma task trava enquanto as outras terminam?" |
+| **Diagnóstico de gargalo** | "Onde o tempo vai, e qual hipótese é a certa?" |
+
+---
+
+## 🧭 Como a disciplina funciona
+
+```
+ CSV por dia (dados/bruto)
+        │
+        ▼  spark-submit no cluster (1 master, 2 workers de 1 GB)
+ ┌──────────────── os seus jobs (jobs/) ────────────────┐
+ │ atividade → parquet → features → junções → skew      │
+ └──────────────────────────┬────────────────────────────┘
+        gravam em saida/     │     e deixam o diário em diario/
+                             ▼
+             make conferir e=N  (lê a saída e o diário)
+```
+
+1. **Cada etapa é um job** que você escreve em `jobs/`, guiado pelo roteiro em `trilha/`.
+2. **Você roda no cluster** com `make job j=<nome>`.
+3. **Toda etapa termina com uma prova.** Os dados e a semente são fixos: o
+   repositório sabe o número certo e aponta a causa quando o seu é diferente.
+4. **Um placar mostra o avanço**: `make progresso`.
+5. **Travou?** `make gabarito e=N` roda o job pronto da etapa.
+
+---
+
+## ✅ Pré-requisitos
+
+* [ ] **Docker** e **Docker Compose v2**
+* [ ] **`make`**
+* [ ] ~5 GB de RAM livres e ~3 GB de disco
+* [ ] Um navegador
+
+> Você não instala Spark, Java nem Python: tudo roda em containers.
+
+### 🪟 Estou no Windows (a maioria da turma)
+
+Siga primeiro o guia **[Preparando o Windows](./docs/windows.md)**. **Todos os
+comandos são digitados no terminal do Ubuntu (WSL)**, nunca no PowerShell.
+
+### 🐧 Estou no Linux ou no Mac
+
+| Sistema | Como instalar o `make` |
+|---|---|
+| Ubuntu / Debian | `sudo apt update && sudo apt install make` |
+| Fedora | `sudo dnf install make` |
+| Mac | `xcode-select --install` |
+
+---
+
+## ▶️ Começando
+
+```bash
+cd ~
+git clone https://github.com/sudoers-ai/jornada_dados_spark.git
+cd jornada_dados_spark
+make verificar      # Docker, portas e memória
+make subir          # sobe o cluster e gera os dados (alguns minutos na 1ª vez)
+```
+
+No fim, `make subir` mostra os endereços:
+
+| Serviço | Endereço | O que é |
+|---|---|---|
+| **JupyterLab** | http://localhost:9321 | onde você edita e roda os jobs |
+| **Spark (master)** | http://localhost:9320 | o cluster: workers e aplicações |
+| **Spark UI do job** | http://localhost:9322 | a execução ao vivo (só enquanto um job roda) |
+
+Veja onde você parou:
+
+```bash
+make status
+make progresso
+```
+
+---
+
+## 🗺️ A trilha
+
+Leia o **roteiro**, escreva o **job**, rode e confira. Siga na ordem.
+
+| # | Etapa (roteiro) | Job | A prova |
+|---|---|---|---|
+| 1 | [O job que não cabe](./trilha/01_o_job_que_nao_cabe/README.md) | `atividade_diaria` | `make conferir e=1` |
+| 2 | [Jobs, stages e tasks](./trilha/02_jobs_stages_tasks/README.md) | — (leitura) | `make conferir e=2` |
+| 3 | [Ler e escrever](./trilha/03_ler_e_escrever/README.md) | `para_parquet` | `make conferir e=3` |
+| 4 | [Transformações e janelas](./trilha/04_transformacoes_e_janelas/README.md) | `features` | `make conferir e=4` |
+| 5 | [Junções](./trilha/05_juncoes/README.md) | `por_uf` | `make conferir e=5` |
+| 6 | [Partições, cache e AQE](./trilha/06_particoes_cache_aqe/README.md) | `resumo_mensal` | `make conferir e=6` |
+| 7 | [O cliente que trava o job](./trilha/07_cliente_que_trava/README.md) | `por_cliente` | `make conferir e=7` |
+| 8 | [A análise de gargalo](./trilha/08_analise_de_gargalo/README.md) | — (diagnóstico) | `make conferir e=8` |
+
+Tempo estimado: de 8 a 12 horas. O ambiente guarda o seu progresso entre as aulas.
+
+---
+
+## 🧭 Onde eu parei? Fiz certo?
+
+```bash
+make status          # os serviços e o placar
+make conferir e=4    # a etapa 4, item por item
+make conferir        # todas
+```
+
+| O que você fez | `make derruba` | `make limpar` |
+|---|---|---|
+| Os seus jobs em `jobs/` | ficam | ficam |
+| Os dados e as saídas | ficam | **apagados** (o gerador refaz) |
+
+---
+
+## 🚨 Chamados do dia a dia
+
+Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e
+o problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
+(`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
+estão prontos os do Júnior.
+
+| Comando | O que faz |
+|---|---|
+| `make cenarios` | lista os chamados |
+| `make cenario c=j1` | abre o chamado `j1`: cria o problema e mostra o pedido |
+| `make rodar f=chamados/j1.py` | roda o seu job do chamado no cluster |
+| `make dica c=j1` | a próxima dica (são 3) |
+| `make conferir c=j1` | resolveu? sem estragar o resto? |
+| `make cenario c=0` | desfaz os chamados abertos |
+
+> Quem é da Liga Sudoers abre os chamados pela **Jornada**, na tela **Meu
+> trabalho**, onde cada chamado tem relógio e vale 🪙 moedas da Liga.
+
+Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
+
+---
+
+## 🗂️ Estrutura do projeto
+
+```text
+trilha/     o roteiro passo a passo de cada etapa
+jobs/       os seus jobs em PySpark (você edita aqui)
+gabarito/   os jobs prontos (o make gabarito roda estes)
+liga/       o código da disciplina (conferência, trilha, chamados)
+gerador/    o universo da Liga Sudoers (mesmo gerador e semente dos outros repositórios)
+carga/      gera o clickstream em dados/bruto
+antes/      o job antigo, em pandas (o problema da etapa 1)
+respostas/  as suas respostas das etapas de leitura (2 e 8)
+cenarios/   os chamados do dia a dia       docs/  material de apoio
+```
+
+---
+
+## 📺 Aulas
+
+A base é o curso [Montando Data Lake / Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI)
+e o [do Transacional ao Big Data](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT). Cada roteiro indica os vídeos da sua
+etapa. O canal ainda **não** tem vídeos dedicados ao Spark em si (stages, shuffle,
+AQE, skew, tuning): essas etapas seguem pelo roteiro e pela interface do Spark.
+
+Deixe seu like e comentário nos vídeos do YouTube: isso ajuda e incentiva o trabalho.
+
+---
+
+## 📚 Material de apoio
+
+* [📊 Os dados](./docs/dados.md)
+* [📖 Glossário](./docs/glossario.md)
+* [🪟 Preparando o Windows](./docs/windows.md)
+* [✅ Checklist do aluno](./docs/checklist.md)
+* [❓ FAQ](./docs/faq.md)
+* [⌨️ Comandos](./docs/comandos.md)
+* [👩‍💻 Perfis](./docs/perfis.md)
+* [🔗 Integração com os outros repositórios](./integracao/README.md) — **opcional**
+
+---
+
+## 📜 Licença
+
+Este projeto está licenciado sob a **Licença SUDOERS**.
+
+---
+
+# ➡️ Comece em [trilha/01_o_job_que_nao_cabe/README.md](./trilha/01_o_job_que_nao_cabe/README.md)

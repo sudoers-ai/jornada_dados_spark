@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Conte as linhas da dimensão e os ids distintos: `wc -l dados/chamados/j2_pessoas.csv`. Depois pense: numa junção, se o lado "pequeno" tem o MESMO id em duas linhas, cada evento daquele cliente casa duas vezes.

@@ -1,0 +1,131 @@
+# ==========================================================================
+# Liga Sudoers - Spark
+#
+#   master     o gerente do cluster: sabe que workers existem e entrega os nucleos
+#   worker1    um no do cluster: 2 nucleos e 1 GB para executores
+#   worker2    outro no, igual
+#   jupyter    JupyterLab, o driver dos seus jobs e as provas (make conferir)
+#   antes      o job antigo, em pandas, numa maquina de 2 GB (perfil "antes")
+#   historico  o Spark History Server: a UI dos jobs que ja acabaram (perfil "historico")
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# As portas so ficam visiveis na sua maquina (127.0.0.1).
+# Todos usam a MESMA imagem de ferramentas.
+# ==========================================================================
+name: jornada_dados_spark
+
+x-ferramentas: &ferramentas
+  image: jornada_dados_spark/ferramentas
+  # roda com o SEU usuario: os arquivos que ele grava continuam seus
+  user: "${UID:-1000}:${GID:-1000}"
+  volumes:
+    - ./:/app
+    - ./ferramentas/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+  working_dir: /app
+  networks: [spark_net]
+
+x-worker: &worker
+  <<: *ferramentas
+  command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --webui-port 8081 spark://master:7077
+  environment: &env_worker
+    TZ: America/Sao_Paulo
+    SPARK_WORKER_CORES: "2"
+    SPARK_WORKER_MEMORY: 1g
+    SPARK_WORKER_DIR: /tmp/spark-worker
+    SPARK_DAEMON_MEMORY: 256m
+    # apaga as pastas dos jobs que ja acabaram
+    SPARK_WORKER_OPTS: "-Dspark.worker.cleanup.enabled=true -Dspark.worker.cleanup.interval=600 -Dspark.worker.cleanup.appDataTtl=3600"
+  depends_on:
+    master:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://localhost:8081/ >/dev/null"]
+    interval: 5s
+    timeout: 5s
+    retries: 60
+
+services:
+
+  master:
+    <<: *ferramentas
+    build:
+      context: ./ferramentas
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+    container_name: jornada_dados_spark_master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host master --port 7077 --webui-port 8080
+    environment:
+      TZ: America/Sao_Paulo
+      SPARK_DAEMON_MEMORY: 256m
+    ports:
+      - "127.0.0.1:${PORTA_MASTER:-9320}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/ >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  worker1:
+    <<: *worker
+    container_name: jornada_dados_spark_worker1
+
+  worker2:
+    <<: *worker
+    container_name: jornada_dados_spark_worker2
+
+  jupyter:
+    <<: *ferramentas
+    container_name: jornada_dados_spark_jupyter
+    hostname: jupyter
+    environment:
+      TZ: America/Sao_Paulo
+      PORTA_UI: ${PORTA_UI:-9322}
+      PORTA_MASTER: ${PORTA_MASTER:-9320}
+    ports:
+      - "127.0.0.1:${PORTA_JUPYTER:-9321}:8888"
+      - "127.0.0.1:${PORTA_UI:-9322}:4040"
+    depends_on:
+      worker1:
+        condition: service_healthy
+      worker2:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  # ------------------------------------------------------------------------
+  # A maquina onde o job noturno sempre rodou: 2 GB de memoria, sem swap.
+  # E a mesma memoria que os dois executores do Spark somam.
+  # ------------------------------------------------------------------------
+  antes:
+    <<: *ferramentas
+    container_name: jornada_dados_spark_antes
+    profiles: [antes]
+    command: python3 antes/atividade_diaria.py
+    environment:
+      TZ: America/Sao_Paulo
+    mem_limit: 2g
+    memswap_limit: 2g
+
+  historico:
+    <<: *ferramentas
+    container_name: jornada_dados_spark_historico
+    profiles: [historico]
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.history.HistoryServer
+    environment:
+      TZ: America/Sao_Paulo
+      SPARK_DAEMON_MEMORY: 512m
+    ports:
+      - "127.0.0.1:${PORTA_HISTORICO:-9323}:18080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:18080/ >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+networks:
+  spark_net:
+    name: jornada_dados_spark_net

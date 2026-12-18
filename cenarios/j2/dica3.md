@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Tire as linhas repetidas da dimensão ANTES de juntar: `pessoas.dropDuplicates(["id_pessoa"])`. Aí cada evento casa com uma linha só, e o total fecha.

@@ -1,0 +1,148 @@
+# ==========================================================================
+# Liga Sudoers - Processamento distribuído com Spark - atalhos
+#
+#   make ajuda      lista tudo
+#
+# Todo `make` corresponde a comandos `docker` (veja docs/comandos.md).
+#
+# Dois atalhos acompanham a trilha inteira:
+#   make status          onde eu parei?  (os servicos e o resumo de cada etapa)
+#   make conferir e=N    fiz certo?      (uma etapa, item por item)
+# ==========================================================================
+.DEFAULT_GOAL := ajuda
+SHELL := /bin/bash
+DC    := docker compose
+NO_JUPYTER := $(DC) exec -T jupyter
+PY    := $(NO_JUPYTER) python3
+
+# os containers rodam com o seu usuario (os arquivos salvos ficam seus)
+export UID := $(shell id -u)
+export GID := $(shell id -g)
+
+$(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
+-include .env
+export PORTA_MASTER PORTA_JUPYTER PORTA_UI PORTA_HISTORICO
+
+.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+        enderecos job antes historico conferir progresso gabarito refazer testar-trilha testar-docs \
+        cenario dica cenarios rodar testar-cenarios
+
+ajuda:  ## mostra esta ajuda
+	@echo ""
+	@echo "  Liga Sudoers - Processamento distribuído com Spark"
+	@echo "  ---------------------------------------------------------------"
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-16s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+	@echo "  Etapas do make conferir e=N: 0 ambiente, 1 o job que não cabe, 2 jobs, stages e tasks,"
+	@echo "  3 ler e escrever, 4 transformações e janelas, 5 junções, 6 partições, cache e AQE,"
+	@echo "  7 o cliente que trava o job, 8 a análise de gargalo"
+	@echo "  Chamados do dia a dia (depois da trilha): make cenarios"
+	@echo ""
+
+# ---------------------------------------------------------------- ambiente
+verificar:   ## confere Docker, portas e memoria ANTES de subir
+	@bash scripts/verificar.sh
+
+subir:       ## sobe o cluster Spark e o JupyterLab, e gera os dados na primeira vez
+	$(DC) up -d --build
+	@echo "aguardando os containers ficarem prontos..."
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh
+	@$(MAKE) --no-print-directory enderecos
+	@echo "  Primeira vez? Continue em trilha/01_o_job_que_nao_cabe/README.md"
+	@echo "  Voltando?     make status mostra onde você parou"
+	@echo ""
+
+carregar:    ## gera os dados (args=--limpar apaga e gera de novo)
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh $(args)
+
+status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
+	@bash scripts/status.sh
+
+enderecos:   ## mostra os enderecos para abrir no navegador
+	@echo ""
+	@echo "  JupyterLab        http://localhost:$${PORTA_JUPYTER:-9321}"
+	@echo "  Spark (master)    http://localhost:$${PORTA_MASTER:-9320}"
+	@echo "  Spark UI do job   http://localhost:$${PORTA_UI:-9322}   (só enquanto um job roda)"
+	@echo ""
+
+derruba:     ## para os containers (MANTEM os dados e o seu trabalho)
+	$(DC) down
+
+limpar:      ## para tudo e APAGA os dados, as saídas e o diário (os seus jobs continuam)
+	@SIM=$(SIM) bash scripts/limpar.sh
+
+logs:        ## segue os logs de um servico (make logs s=jupyter)
+	$(DC) logs -f $(s)
+
+consertar:   ## recria os containers (NAO apaga os dados)
+	$(DC) up -d --force-recreate
+	@bash scripts/esperar.sh
+
+diagnostico: ## junta tudo que o instrutor precisa para te ajudar
+	@bash scripts/diagnostico.sh
+
+# --------------------------------------------------------------- trabalho
+job:         ## roda um job seu no cluster (make job j=atividade_diaria)
+	@test -n "$(j)" || (echo "uso: make job j=<nome do arquivo em jobs/, sem .py>" && exit 1)
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) /opt/spark/bin/spark-submit jobs/$(j).py $(args)
+
+antes:       ## roda o job antigo em pandas, na máquina de 2 GB (make antes dias=7)
+	@$(DC) run --rm antes python3 antes/atividade_diaria.py $(dias)
+
+historico:   ## sobe o Spark History Server (a UI dos jobs que já acabaram)
+	@$(DC) --profile historico up -d historico
+	@bash scripts/esperar.sh
+	@echo "  Histórico dos jobs: http://localhost:$${PORTA_HISTORICO:-9323}"
+
+# ---------------------------------------------------------------- provas
+conferir:    ## fiz certo? uma etapa (e=3) ou um chamado (c=j1)
+	@bash scripts/esperar.sh
+	@if [ -n "$(c)" ]; then $(PY) -m liga.cenarios conferir "$(c)"; else $(PY) -m liga.trilha conferir $(e); fi
+
+progresso:   ## o seu placar: o que já está pronto na trilha
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.trilha status
+
+gabarito:    ## roda por você o job de uma etapa (make gabarito e=4)
+	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.gabarito $(e)
+
+refazer:     ## apaga a sua saída de uma etapa para refazer (make refazer e=4)
+	@test -n "$(e)" || (echo "uso: make refazer e=<numero da etapa>" && exit 1)
+	@$(PY) -m liga.gabarito --refazer $(e)
+
+# -------------------------------------------------------------- manutencao
+testar-trilha: ## (manutencao) roda o gabarito de todas as etapas, em ordem, e confere
+	@bash scripts/esperar.sh
+	@$(PY) tests/testar_trilha.py $(args)
+
+testar-docs: ## (manutencao) confere links, alvos make e arquivos citados na documentacao
+	@python3 tests/conferir_docs.py
+
+# ---------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.cenarios abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@$(PY) -m liga.cenarios dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@$(PY) -m liga.cenarios listar
+
+rodar:       ## roda um job seu no cluster (make rodar f=chamados/j1.py)
+	@test -n "$(f)" || (echo "uso: make rodar f=chamados/j1.py" && exit 1)
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) /opt/spark/bin/spark-submit $(f)
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
+	@$(NO_JUPYTER) python3 tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r

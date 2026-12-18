@@ -1,0 +1,9 @@
+# Etapa 8 - A análise de gargalo
+#
+# Você mediu um job doente (jobs/diagnostico_lento.py) e levantou hipóteses
+# para o que o deixa lento. Uma delas foi sugerida por uma IA. Meça cada uma
+# no diário e descubra qual é a causa de verdade.
+#
+# Escreva abaixo UMA palavra (shuffle, leitura, memoria ou juncao), apague o
+# "?" e salve:
+?

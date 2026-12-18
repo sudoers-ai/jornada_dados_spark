@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Olhe os tipos de evento: a maioria é `page_view`, `busca`, `ver_produto`... e só uma fração é `compra`. O script conta `count("*")`, ou seja, TODOS os eventos.

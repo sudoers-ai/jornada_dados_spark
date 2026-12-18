@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Filtre antes (`eventos.filter(F.col("tipo_evento") == "compra")`) ou some um indicador: `F.sum((F.col("tipo_evento") == "compra").cast("int")).alias("compras")`.

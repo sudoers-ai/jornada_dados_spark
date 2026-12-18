@@ -1,0 +1,89 @@
+# -*- coding: utf-8 -*-
+"""
+Confere se a documentação é consistente. Roda SEM Docker:
+
+    make testar-docs
+
+  1. todo link relativo e âncora interna citados nos .md existem;
+  2. todo "make <alvo>" citado existe, e todo e=N é uma etapa (0 a 8);
+  3. todo arquivo "pasta/arquivo" citado em código no texto existe;
+  4. cada etapa de 1 a 8 tem a pasta trilha/NN_.../README.md.
+"""
+import os
+import re
+import sys
+from urllib.parse import unquote
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+V, R, F = "\033[92m", "\033[91m", "\033[0m"
+erros, n_links, n_make = [], 0, 0
+
+
+def ler(c):
+    with open(os.path.join(RAIZ, c), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def arquivos(ext):
+    for raiz, pastas, nomes in os.walk(RAIZ):
+        pastas[:] = [p for p in pastas if p not in {".git", "saida", "dados", "diario", "entregas",
+                                                     ".ipynb_checkpoints", "__pycache__"}]
+        for n in sorted(nomes):
+            if n.endswith(ext):
+                yield os.path.relpath(os.path.join(raiz, n), RAIZ)
+
+
+def ancora(titulo):
+    t = re.sub(r"[`*]", "", titulo.strip().lower())
+    return re.sub(r"[^\w\- ]", "", t).replace(" ", "-")
+
+
+def ancoras(md):
+    return {ancora(t) for t in re.findall(r"^#+ (.*)$", ler(md), re.M)}
+
+
+alvos = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+etapas = sorted(d for d in os.listdir(os.path.join(RAIZ, "trilha")) if re.match(r"\d\d_", d))
+ULTIMA = 8
+
+for i in range(1, ULTIMA + 1):
+    pasta = next((d for d in etapas if d.startswith("%02d_" % i)), None)
+    if not pasta or not os.path.exists(os.path.join(RAIZ, "trilha", pasta, "README.md")):
+        erros.append("falta trilha/%02d_*/README.md" % i)
+
+textos = [(m, ler(m)) for m in arquivos(".md")]
+
+for arq, texto in textos:
+    sem_codigo = re.sub(r"```.*?```", "", texto, flags=re.S)
+    for alvo in re.findall(r"\]\(([^)\s]+)", sem_codigo):
+        if re.match(r"(https?|mailto):", alvo):
+            continue
+        n_links += 1
+        caminho, _, anc = unquote(alvo).partition("#")
+        destino = os.path.normpath(os.path.join(os.path.dirname(arq), caminho)) if caminho else arq
+        if not os.path.exists(os.path.join(RAIZ, destino)):
+            erros.append("%s: link quebrado -> %s" % (arq, alvo))
+        elif anc and destino.endswith(".md") and anc not in ancoras(destino):
+            erros.append("%s: âncora inexistente -> %s" % (arq, alvo))
+    for alvo, resto in re.findall(r"\bmake ([a-z][a-z0-9_-]*)([^\n`|]*)", texto):
+        if alvo in ("command", "git"):
+            continue
+        n_make += 1
+        if alvo not in alvos:
+            erros.append("%s: make %s não existe" % (arq, alvo))
+        for e in re.findall(r"\be=(\d+)", resto):
+            if not 0 <= int(e) <= ULTIMA:
+                erros.append("%s: etapa %s não existe" % (arq, e))
+    for c in re.findall(r"`((?:jobs|gabarito|liga|carga|scripts|docs|trilha|tests|cenarios|respostas|dados|ferramentas)/[\w./-]+\.\w+)`", texto):
+        base = c.split("/")[0]
+        if base == "dados":
+            continue
+        if not os.path.exists(os.path.join(RAIZ, c)):
+            erros.append("%s: arquivo citado não existe -> %s" % (arq, c))
+
+print("links: %d   comandos make: %d   etapas: %d" % (n_links, n_make, len(etapas)))
+for e in erros:
+    print("%s❌%s %s" % (R, F, e))
+if erros:
+    sys.exit(1)
+print("%s✅ Documentação consistente.%s" % (V, F))

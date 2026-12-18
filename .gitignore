@@ -1,0 +1,13 @@
+# dados gerados e saidas dos jobs (determinísticos: o gerador refaz)
+/dados/
+/saida/
+/diario/
+/spark-warehouse/
+# o seu trabalho nos chamados e o estado local
+/chamados/
+.cenarios.json
+# ambiente
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** `F.count("*")` conta qualquer linha. Para contar só compras, você precisa olhar a coluna `tipo_evento` e contar apenas quando ela é `"compra"`.

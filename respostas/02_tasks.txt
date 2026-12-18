@@ -1,0 +1,8 @@
+# Etapa 2 - Jobs, stages e tasks
+#
+# Depois de rodar o job da etapa 1, abra a Spark UI (http://localhost:9322
+# enquanto o job roda) ou o histórico (make historico) e olhe o PRIMEIRO stage,
+# o que LÊ o CSV. Quantas tasks ele teve?
+#
+# Escreva o número abaixo (só o número), apague o "?" e salve o arquivo:
+?

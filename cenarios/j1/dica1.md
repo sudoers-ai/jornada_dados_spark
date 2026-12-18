@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Liste os arquivos da saída: `ls saida/j1_por_dia | wc -l`. São muitos. Quantas partições o DataFrame tinha na hora de gravar? Procure no `chamados/j1.py` uma linha que mexe no número de partições ANTES do `.write`.

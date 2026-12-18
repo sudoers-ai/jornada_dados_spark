@@ -1,0 +1,47 @@
+# Etapa 2 — Jobs, stages e tasks
+
+> ⬅️ [Anterior](../01_o_job_que_nao_cabe/README.md) · Próxima: [3. Ler e escrever](../03_ler_e_escrever/README.md)
+
+O seu job da etapa 1 virou, por baixo, uma sequência de **jobs**, **stages** e
+**tasks**. Entender isso é o que te deixa ler um job lento depois.
+
+- **Job:** cada ação (como `write` ou `count`) dispara um job.
+- **Stage:** um job se divide em stages, separados por embaralhamentos (shuffle).
+- **Task:** cada stage roda em várias tasks, uma por partição, em paralelo nos executores.
+
+## O que você vai fazer
+
+Abra a interface do Spark e leia a execução do job da etapa 1.
+
+```bash
+make historico        # sobe o History Server
+```
+
+Abra o endereço que ele mostrar, entre no job `atividade_diaria` e olhe o
+**primeiro stage** — o que **lê o CSV**. Quantas **tasks** ele teve?
+
+Essa é uma etapa de leitura: a sua prova é uma resposta que só você grava.
+Escreva o número de tasks em `respostas/02_tasks.txt` (só o número) e salve.
+
+## ✅ A prova
+
+```bash
+make conferir e=2
+```
+
+A conferência compara a sua resposta com o que o Spark realmente fez: a leitura
+tem uma task por arquivo de dia. Se o seu número bate, você leu o diário certo.
+
+## 🧠 Sua vez
+
+A leitura teve uma task por arquivo. **Por quê?** E se os 180 arquivos fossem um
+só, muito grande — quantas tasks a leitura teria? Escreva a sua hipótese.
+
+## 📺 Aulas
+
+Esta etapa é sobre a interface e o modelo de execução do Spark. O canal ainda não
+tem um vídeo só sobre isso — siga pelo roteiro e pela interface.
+
+## Travou?
+
+`make gabarito e=2` grava a resposta certa. Só use depois de tentar ler o diário.

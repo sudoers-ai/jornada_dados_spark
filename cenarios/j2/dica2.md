@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A dimensão `j2_pessoas.csv` tem ids repetidos. O `join` por `id_pessoa` casa cada evento desses clientes com as duas linhas da dimensão, dobrando a contagem. Isso é o clássico "join explosion".

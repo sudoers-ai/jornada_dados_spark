@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Troque o `.repartition(400)` por `.coalesce(1)` (ou tire a linha). `coalesce` junta as partições sem um novo embaralhamento. O resultado é o mesmo, num arquivo só.
