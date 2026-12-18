@@ -42,6 +42,7 @@ chamados:
     - 0MiaV2wY-gg
 
 # Cortes de apoio, agrupados por tema.
+apoio_titulo: "## 🎬 Cortes de apoio"
 apoio_intro: "Cortes rápidos sobre processamento distribuído."
 apoio:
   Processamento distribuído em 1 minuto:

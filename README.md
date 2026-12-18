@@ -198,7 +198,7 @@ cenarios/   os chamados do dia a dia       docs/  material de apoio
 ---
 
 <!-- videos:inicio apoio -->
-## 📚 Material de apoio
+## 🎬 Cortes de apoio
 
 Cortes rápidos sobre processamento distribuído.
 
