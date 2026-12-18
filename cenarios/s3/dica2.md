@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O `.distinct()` deduplica pela linha inteira: ele embaralha os 4,28 milhões de eventos pela chave de todas as colunas. Mas os eventos já são únicos (cada um tem seu `id_evento`), então ele não remove nada — só custa um embaralhamento gigante.

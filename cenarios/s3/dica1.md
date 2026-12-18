@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Suba o `make historico`, abra o job `chamado_s3` e veja o **shuffle read** por stage. Um deles move milhões de registros — perto do total de eventos. Um resumo de seis meses não precisa embaralhar tudo isso.

@@ -1,0 +1,1 @@
+**Dica 3: como resolver (a decisão).** Tire o `.distinct()`: o `groupBy("mes")` já agrega por mês com combinação parcial, embaralhando só algumas dezenas de registros. Se um dia houvesse duplicata de verdade, deduplique pela chave mínima (ex.: `dropDuplicates(["id_evento"])`) e meça o custo antes — não pela linha inteira "por garantia".

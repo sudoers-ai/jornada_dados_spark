@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Suba o `make historico`, abra o job `chamado_s2` e veja o stage que lê o CSV: quantas tasks? Se for **uma**, o cálculo inteiro rodou numa CPU só, enquanto os outros três núcleos ficaram parados.

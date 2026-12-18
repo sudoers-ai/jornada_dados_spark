@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O `.repartition("id_pessoa")` manda todas as linhas de cada cliente para a mesma partição. Para a maioria tudo bem, mas o parceiro (id 4242) tem centenas de milhares de eventos: a task dele fica gigante e estoura a memória de 1 GB do executor. Isso é *data skew*.

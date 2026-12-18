@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O `.coalesce(1)` foi aplicado **antes** do `groupBy`, sobre a leitura. Isso junta as 180 partições de leitura numa só, e a leitura mais a agregação passam a rodar numa task única. O arquivo de saída fica único — mas de graça não é.

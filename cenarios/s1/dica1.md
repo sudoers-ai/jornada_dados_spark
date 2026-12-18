@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Suba o `make historico`, abra o job `chamado_s1` e procure o stage do embaralhamento. Ordene as tasks por **shuffle read**: uma delas lê muito mais que as outras. É a chave do parceiro, que gera eventos demais, caindo sozinha numa partição.
