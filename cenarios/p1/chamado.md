@@ -1,6 +1,6 @@
 # A junção nova deixou tudo lento
 
-**De:** Rafael, do time de BI
+**De:** Bianca, de Dados & BI
 
 > Peguei o seu job de **eventos por UF** e, como a dimensão de clientes mudou de
 > lugar, refiz a junção. O número continua certo, mas o job que rodava rápido

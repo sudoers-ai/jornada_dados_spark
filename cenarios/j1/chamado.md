@@ -1,6 +1,6 @@
 # O job noturno grava mil arquivos pequenos
 
-**De:** Letícia, da plataforma de dados
+**De:** Mariana, da Plataforma de Dados
 
 > O seu job que conta eventos por dia roda e dá o número certo, mas gravou
 > **centenas de arquivos minúsculos** em `saida/j1_por_dia`. O time de

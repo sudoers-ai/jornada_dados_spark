@@ -1,6 +1,6 @@
 # A consulta de agosto varre o histórico inteiro
 
-**De:** Letícia, da plataforma de dados
+**De:** Mariana, da Plataforma de Dados
 
 > Já temos os eventos em Parquet, particionados por dia (`dados/parquet/eventos`).
 > Pedi só o resumo de **agosto**, mas o job lê os **seis meses** de histórico e

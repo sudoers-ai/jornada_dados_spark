@@ -1,6 +1,6 @@
 # O total de eventos dobrou depois da junção
 
-**De:** Rafael, do time de BI
+**De:** Bianca, de Dados & BI
 
 > Precisei dos eventos por UF e juntei a dimensão de clientes que me passaram
 > (`dados/chamados/j2_pessoas.csv`). O número de eventos **ficou maior que o

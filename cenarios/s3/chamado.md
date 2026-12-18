@@ -1,6 +1,6 @@
 # O resumo mensal embaralha milhões de linhas à toa
 
-**De:** Camila, de produto
+**De:** Bruno, de Produto
 
 > O resumo de **eventos e compras por mês** demora muito mais do que deveria
 > para seis linhas de saída. Olhando o diário, ele embaralha o clickstream

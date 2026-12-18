@@ -1,6 +1,6 @@
 # Juntaram tudo num arquivo e o job ficou lento
 
-**De:** Letícia, da plataforma de dados
+**De:** Mariana, da Plataforma de Dados
 
 > Um colega resolveu o problema dos "mil arquivos pequenos" na saída de
 > **eventos por dia** e, de fato, agora sai um arquivo só. Mas o job, que usava
