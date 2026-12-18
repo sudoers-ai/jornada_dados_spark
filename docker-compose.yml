@@ -1,65 +1,57 @@
 # ==========================================================================
 # Liga Sudoers - Spark
 #
-#   master     o gerente do cluster: sabe que workers existem e entrega os nucleos
-#   worker1    um no do cluster: 2 nucleos e 1 GB para executores
-#   worker2    outro no, igual
-#   jupyter    JupyterLab, o driver dos seus jobs e as provas (make conferir)
-#   antes      o job antigo, em pandas, numa maquina de 2 GB (perfil "antes")
-#   historico  o Spark History Server: a UI dos jobs que ja acabaram (perfil "historico")
+#   liga-dados  imagem SO de dados: entrega o MOMENTO congelado da Liga num
+#               volume e encerra (a base canonica que a extensao de eventos le)
+#   master      o gerente do cluster: sabe que workers existem e entrega os nucleos
+#   worker1     um no do cluster: 2 nucleos e 1 GB para executores
+#   worker2     outro no, igual
+#   jupyter     JupyterLab, o driver dos seus jobs e as provas (make conferir)
+#   antes       o job antigo, em pandas, numa maquina de 2 GB (perfil "antes")
+#   historico   o Spark History Server: a UI dos jobs que ja acabaram (perfil "historico")
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
-# As portas so ficam visiveis na sua maquina (127.0.0.1).
-# Todos usam a MESMA imagem de ferramentas.
+# As imagens vem da FAMILIA da Jornada, travadas em liga.versao (liga-spark para
+# o cluster, liga-dados para o momento). Nada e construido localmente.
+# Repositorio AUTOCONTIDO. As portas so ficam visiveis na sua maquina (127.0.0.1).
+# master, workers e jupyter usam a MESMA imagem (mesmo PySpark 4.2.1 e Python).
+# O Spark vem do pip (pyspark): SPARK_HOME aponta o pacote, e master/worker
+# sobem pelo spark-class de dentro dele; a conf fica em ferramentas/ (SPARK_CONF_DIR).
 # ==========================================================================
 name: jornada_dados_spark
 
-x-ferramentas: &ferramentas
-  image: jornada_dados_spark/ferramentas
-  # roda com o SEU usuario: os arquivos que ele grava continuam seus
-  user: "${UID:-1000}:${GID:-1000}"
-  volumes:
-    - ./:/app
-    - ./ferramentas/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
-  working_dir: /app
-  networks: [spark_net]
-
-x-worker: &worker
-  <<: *ferramentas
-  command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --webui-port 8081 spark://master:7077
-  environment: &env_worker
-    TZ: America/Sao_Paulo
-    SPARK_WORKER_CORES: "2"
-    SPARK_WORKER_MEMORY: 1g
-    SPARK_WORKER_DIR: /tmp/spark-worker
-    SPARK_DAEMON_MEMORY: 256m
-    # apaga as pastas dos jobs que ja acabaram
-    SPARK_WORKER_OPTS: "-Dspark.worker.cleanup.enabled=true -Dspark.worker.cleanup.interval=600 -Dspark.worker.cleanup.appDataTtl=3600"
-  depends_on:
-    master:
-      condition: service_healthy
-  healthcheck:
-    test: ["CMD-SHELL", "curl -fsS http://localhost:8081/ >/dev/null"]
-    interval: 5s
-    timeout: 5s
-    retries: 60
-
 services:
 
+  # servico de uso unico: popula o volume 'momento' com o universo congelado
+  # (os CSV que a extensao de eventos le) e encerra.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: jornada_dados_spark_dados
+    command: ["true"]
+    volumes:
+      - momento:/momento
+
   master:
-    <<: *ferramentas
-    build:
-      context: ./ferramentas
-      args:
-        UID: "${UID:-1000}"
-        GID: "${GID:-1000}"
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
     container_name: jornada_dados_spark_master
-    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host master --port 7077 --webui-port 8080
+    user: "${UID:-1000}:${GID:-1000}"
+    command: ["bash", "-c", "exec \"$$SPARK_HOME/bin/spark-class\" org.apache.spark.deploy.master.Master --host master --port 7077 --webui-port 8080"]
     environment:
       TZ: America/Sao_Paulo
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+      SPARK_HOME: /usr/local/lib/python3.11/site-packages/pyspark
+      SPARK_CONF_DIR: /app/ferramentas
+      PYTHONPATH: /app
+      PATH: /usr/local/lib/python3.11/site-packages/pyspark/bin:/usr/local/lib/python3.11/site-packages/pyspark/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+      SPARK_SUBMIT: /usr/local/lib/python3.11/site-packages/pyspark/bin/spark-submit
       SPARK_DAEMON_MEMORY: 256m
     ports:
       - "127.0.0.1:${PORTA_MASTER:-9320}:8080"
+    volumes:
+      - ./:/app
+      - ./ferramentas/.passwd:/etc/passwd:ro
+    working_dir: /app
+    networks: [spark_net]
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8080/ >/dev/null"]
       interval: 5s
@@ -67,25 +59,111 @@ services:
       retries: 60
 
   worker1:
-    <<: *worker
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
     container_name: jornada_dados_spark_worker1
+    user: "${UID:-1000}:${GID:-1000}"
+    command: ["bash", "-c", "exec \"$$SPARK_HOME/bin/spark-class\" org.apache.spark.deploy.worker.Worker --webui-port 8081 spark://master:7077"]
+    environment:
+      TZ: America/Sao_Paulo
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+      SPARK_HOME: /usr/local/lib/python3.11/site-packages/pyspark
+      SPARK_CONF_DIR: /app/ferramentas
+      PYTHONPATH: /app
+      PATH: /usr/local/lib/python3.11/site-packages/pyspark/bin:/usr/local/lib/python3.11/site-packages/pyspark/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+      SPARK_SUBMIT: /usr/local/lib/python3.11/site-packages/pyspark/bin/spark-submit
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: 1g
+      SPARK_WORKER_DIR: /tmp/spark-worker
+      SPARK_DAEMON_MEMORY: 256m
+      SPARK_WORKER_OPTS: "-Dspark.worker.cleanup.enabled=true -Dspark.worker.cleanup.interval=600 -Dspark.worker.cleanup.appDataTtl=3600"
+    volumes:
+      - ./:/app
+      - ./ferramentas/.passwd:/etc/passwd:ro
+    working_dir: /app
+    networks: [spark_net]
+    depends_on:
+      master:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8081/ >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
 
   worker2:
-    <<: *worker
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
     container_name: jornada_dados_spark_worker2
+    user: "${UID:-1000}:${GID:-1000}"
+    command: ["bash", "-c", "exec \"$$SPARK_HOME/bin/spark-class\" org.apache.spark.deploy.worker.Worker --webui-port 8081 spark://master:7077"]
+    environment:
+      TZ: America/Sao_Paulo
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+      SPARK_HOME: /usr/local/lib/python3.11/site-packages/pyspark
+      SPARK_CONF_DIR: /app/ferramentas
+      PYTHONPATH: /app
+      PATH: /usr/local/lib/python3.11/site-packages/pyspark/bin:/usr/local/lib/python3.11/site-packages/pyspark/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+      SPARK_SUBMIT: /usr/local/lib/python3.11/site-packages/pyspark/bin/spark-submit
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: 1g
+      SPARK_WORKER_DIR: /tmp/spark-worker
+      SPARK_DAEMON_MEMORY: 256m
+      SPARK_WORKER_OPTS: "-Dspark.worker.cleanup.enabled=true -Dspark.worker.cleanup.interval=600 -Dspark.worker.cleanup.appDataTtl=3600"
+    volumes:
+      - ./:/app
+      - ./ferramentas/.passwd:/etc/passwd:ro
+    working_dir: /app
+    networks: [spark_net]
+    depends_on:
+      master:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8081/ >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
 
   jupyter:
-    <<: *ferramentas
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
     container_name: jornada_dados_spark_jupyter
+    user: "${UID:-1000}:${GID:-1000}"
     hostname: jupyter
     environment:
       TZ: America/Sao_Paulo
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+      SPARK_HOME: /usr/local/lib/python3.11/site-packages/pyspark
+      SPARK_CONF_DIR: /app/ferramentas
+      PYTHONPATH: /app
+      PATH: /usr/local/lib/python3.11/site-packages/pyspark/bin:/usr/local/lib/python3.11/site-packages/pyspark/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+      SPARK_SUBMIT: /usr/local/lib/python3.11/site-packages/pyspark/bin/spark-submit
       PORTA_UI: ${PORTA_UI:-9322}
       PORTA_MASTER: ${PORTA_MASTER:-9320}
+      PORTA_JUPYTER: ${PORTA_JUPYTER:-9321}
+      LIGA_MOMENTO_DIR: /momento/${MOMENTO}
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --IdentityProvider.token=
+      - --ServerApp.password=
+      - --ServerApp.root_dir=/app
+      - --LabApp.default_url=/lab/tree/trilha
+    volumes:
+      - ./:/app
+      - ./ferramentas/.passwd:/etc/passwd:ro
+      - momento:/momento:ro
+    working_dir: /app
+    networks: [spark_net]
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9321}:8888"
       - "127.0.0.1:${PORTA_UI:-9322}:4040"
     depends_on:
+      liga-dados:
+        condition: service_completed_successfully
       worker1:
         condition: service_healthy
       worker2:
@@ -96,28 +174,51 @@ services:
       timeout: 5s
       retries: 60
 
-  # ------------------------------------------------------------------------
   # A maquina onde o job noturno sempre rodou: 2 GB de memoria, sem swap.
-  # E a mesma memoria que os dois executores do Spark somam.
-  # ------------------------------------------------------------------------
   antes:
-    <<: *ferramentas
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
     container_name: jornada_dados_spark_antes
+    user: "${UID:-1000}:${GID:-1000}"
     profiles: [antes]
-    command: python3 antes/atividade_diaria.py
+    command: ["python3", "antes/atividade_diaria.py"]
     environment:
       TZ: America/Sao_Paulo
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+      SPARK_HOME: /usr/local/lib/python3.11/site-packages/pyspark
+      SPARK_CONF_DIR: /app/ferramentas
+      PYTHONPATH: /app
+      PATH: /usr/local/lib/python3.11/site-packages/pyspark/bin:/usr/local/lib/python3.11/site-packages/pyspark/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+      SPARK_SUBMIT: /usr/local/lib/python3.11/site-packages/pyspark/bin/spark-submit
+    volumes:
+      - ./:/app
+      - ./ferramentas/.passwd:/etc/passwd:ro
+    working_dir: /app
+    networks: [spark_net]
     mem_limit: 2g
     memswap_limit: 2g
 
   historico:
-    <<: *ferramentas
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
     container_name: jornada_dados_spark_historico
+    user: "${UID:-1000}:${GID:-1000}"
     profiles: [historico]
-    command: /opt/spark/bin/spark-class org.apache.spark.deploy.history.HistoryServer
+    command: ["bash", "-c", "exec \"$$SPARK_HOME/bin/spark-class\" org.apache.spark.deploy.history.HistoryServer"]
     environment:
       TZ: America/Sao_Paulo
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+      SPARK_HOME: /usr/local/lib/python3.11/site-packages/pyspark
+      SPARK_CONF_DIR: /app/ferramentas
+      PYTHONPATH: /app
+      PATH: /usr/local/lib/python3.11/site-packages/pyspark/bin:/usr/local/lib/python3.11/site-packages/pyspark/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+      SPARK_SUBMIT: /usr/local/lib/python3.11/site-packages/pyspark/bin/spark-submit
       SPARK_DAEMON_MEMORY: 512m
+    volumes:
+      - ./:/app
+      - ./ferramentas/.passwd:/etc/passwd:ro
+    working_dir: /app
+    networks: [spark_net]
     ports:
       - "127.0.0.1:${PORTA_HISTORICO:-9323}:18080"
     healthcheck:
@@ -125,6 +226,9 @@ services:
       interval: 5s
       timeout: 5s
       retries: 60
+
+volumes:
+  momento:
 
 networks:
   spark_net:

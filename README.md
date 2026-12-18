@@ -59,7 +59,7 @@ distribuídos.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~5 GB de RAM livres e ~3 GB de disco
+* [ ] ~5 GB de RAM livres e ~6 GB de disco (as ferramentas da Jornada ocupam ~2,3 GB)
 * [ ] Um navegador
 
 > Você não instala Spark, Java nem Python: tudo roda em containers.
@@ -79,6 +79,22 @@ comandos são digitados no terminal do Ubuntu (WSL)**, nunca no PowerShell.
 
 ---
 
+## Instalar
+
+Você vai precisar do Docker aberto. Só isso.
+
+1. `make instalar` — baixa as ferramentas prontas da Jornada (só na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
+
+Pronto. Comece pela primeira pasta da trilha.
+
+Dica: se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+
+---
+
 ## ▶️ Começando
 
 ```bash
@@ -86,6 +102,7 @@ cd ~
 git clone https://github.com/sudoers-ai/jornada_dados_spark.git
 cd jornada_dados_spark
 make verificar      # Docker, portas e memória
+make instalar       # baixa as ferramentas da Jornada (só na 1ª vez)
 make subir          # sobe o cluster e gera os dados (alguns minutos na 1ª vez)
 ```
 

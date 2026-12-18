@@ -16,7 +16,7 @@ import sys
 from liga.comum import C, F, N, R, V, RAIZ, arquivos_bruto
 from liga.etapas import DE_RESPOSTA, JOB, ULTIMA
 
-SPARK_SUBMIT = "/opt/spark/bin/spark-submit"
+SPARK_SUBMIT = os.environ.get("SPARK_SUBMIT") or "spark-submit"
 RESPOSTAS = os.path.join(RAIZ, "respostas")
 
 
