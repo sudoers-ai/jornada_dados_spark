@@ -219,6 +219,10 @@ A base da disciplina são os cursos [Montando Data Lake / Big Data para Engenhei
 - [Curso Data Lake para engenheiro de Dados](https://www.youtube.com/watch?v=mqGvqTOYmkI)
 - [Zonas Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk)
 - [Aula 17 -  Data Lake vs  DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
+
+**Processamento massivo paralelo**
+
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
 <!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube: isso ajuda e incentiva o trabalho.

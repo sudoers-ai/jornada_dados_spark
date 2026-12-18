@@ -19,7 +19,9 @@
 Juntar as partições cedo demais faz o cálculo inteiro passar por uma CPU só. **Decida onde juntar:** o cluster tem 4 núcleos; junte só no fim, para gravar poucos arquivos sem perder o paralelismo.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg) — corte rápido
 <!-- videos:fim -->
