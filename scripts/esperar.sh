@@ -6,6 +6,11 @@ V="\033[92m"; A="\033[93m"; R="\033[91m"; C="\033[90m"; F="\033[0m"
 ALVOS=(jornada_dados_spark_master jornada_dados_spark_worker1 jornada_dados_spark_worker2 jornada_dados_spark_jupyter)
 LIMITE=300
 
+# O Spark grava o diario (event log) em /app/diario e NAO cria essa pasta
+# sozinho: ela precisa existir antes de qualquer job. make limpar a apaga, entao
+# garantimos aqui, no caminho por onde todo job passa (make roda daqui a raiz).
+mkdir -p diario
+
 estado() {
   local e
   e=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$1" 2>/dev/null) || e=""
