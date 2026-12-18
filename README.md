@@ -142,8 +142,9 @@ make conferir        # todas
 
 Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e
 o problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
-(`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
-estão prontos os do Júnior.
+(`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). O Júnior corrige
+um defeito; o Pleno diagnostica um job lento; o Sênior decide entre caminhos e
+justifica com um número do diário do Spark.
 
 | Comando | O que faz |
 |---|---|

@@ -33,6 +33,29 @@ O motor fica em [`liga/cenarios.py`](../liga/cenarios.py); o estado do aluno, em
 | 🟢 j2 | O total dobrou depois da junção | a dimensão tem ids repetidos (join explosion) | o total fecha e cada UF bate |
 | 🟢 j3 | O relatório conta tudo, não só compras | `count("*")` no lugar de contar só `tipo_evento == 'compra'` | o total de compras bate |
 
+## Os três Pleno (diagnóstico)
+
+O Pleno recebe um job que **dá o número certo, mas custa caro**, e precisa achar a
+causa no diário do Spark (`make historico`) antes de corrigir.
+
+| | O chamado | O que há por trás | Resolvido quando |
+|---|---|---|---|
+| 🟡 p1 | A junção nova deixou tudo lento | o broadcast foi desligado; a junção virou sort-merge e embaralha os eventos | o resultado por UF bate e a junção não embaralha mais os milhões de eventos |
+| 🟡 p2 | A consulta de agosto varre o histórico inteiro | o filtro é por `to_date(ts)`, não pela coluna de partição `dia` (sem poda) | o total de agosto bate e o job lê bem menos que o histórico |
+| 🟡 p3 | O job lê o arquivo duas vezes | o resultado intermediário é usado em duas ações sem `cache`/`persist` | o resultado bate e o CSV é lido uma vez só |
+
+> O p2 precisa do Parquet particionado da etapa 3 (`make gabarito e=3`).
+
+## Os três Sênior (decisão e trade-off)
+
+O Sênior decide entre caminhos e justifica com um número do diário.
+
+| | O chamado | O que há por trás | Resolvido quando |
+|---|---|---|---|
+| 🔴 s1 | O job só morre no fim do mês | data skew: `repartition` pela chave joga o parceiro numa task só | o resultado bate e a maior task deixa de destoar da mediana (salting) |
+| 🔴 s2 | Juntaram tudo num arquivo e o job ficou lento | `coalesce(1)` antes do cálculo mata o paralelismo | o resultado bate, a saída tem poucos arquivos e a leitura volta a se dividir em tasks |
+| 🔴 s3 | O resumo mensal embaralha milhões de linhas à toa | um `distinct()` desnecessário embaralha o conjunto inteiro | o resultado bate e o maior embaralhamento cai para algumas dezenas de registros |
+
 ## Testar
 
 ```bash
