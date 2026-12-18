@@ -24,14 +24,14 @@ services:
   # servico de uso unico: popula o volume 'momento' com o universo congelado
   # (os CSV que a extensao de eventos le) e encerra.
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: jornada_dados_spark_dados
     command: ["true"]
     volumes:
       - momento:/momento
 
   master:
-    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA:-2027.1}
     container_name: jornada_dados_spark_master
     user: "${UID:-1000}:${GID:-1000}"
     command: ["bash", "-c", "exec \"$$SPARK_HOME/bin/spark-class\" org.apache.spark.deploy.master.Master --host master --port 7077 --webui-port 8080"]
@@ -59,7 +59,7 @@ services:
       retries: 60
 
   worker1:
-    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA:-2027.1}
     container_name: jornada_dados_spark_worker1
     user: "${UID:-1000}:${GID:-1000}"
     command: ["bash", "-c", "exec \"$$SPARK_HOME/bin/spark-class\" org.apache.spark.deploy.worker.Worker --webui-port 8081 spark://master:7077"]
@@ -92,7 +92,7 @@ services:
       retries: 60
 
   worker2:
-    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA:-2027.1}
     container_name: jornada_dados_spark_worker2
     user: "${UID:-1000}:${GID:-1000}"
     command: ["bash", "-c", "exec \"$$SPARK_HOME/bin/spark-class\" org.apache.spark.deploy.worker.Worker --webui-port 8081 spark://master:7077"]
@@ -125,7 +125,7 @@ services:
       retries: 60
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA:-2027.1}
     container_name: jornada_dados_spark_jupyter
     user: "${UID:-1000}:${GID:-1000}"
     hostname: jupyter
@@ -141,7 +141,7 @@ services:
       PORTA_UI: ${PORTA_UI:-9322}
       PORTA_MASTER: ${PORTA_MASTER:-9320}
       PORTA_JUPYTER: ${PORTA_JUPYTER:-9321}
-      LIGA_MOMENTO_DIR: /momento/${MOMENTO}
+      LIGA_MOMENTO_DIR: /momento/${MOMENTO:-v1-padrao-2026-09}
     command:
       - jupyter
       - lab
@@ -176,7 +176,7 @@ services:
 
   # A maquina onde o job noturno sempre rodou: 1 GB de memoria, sem swap.
   antes:
-    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA:-2027.1}
     container_name: jornada_dados_spark_antes
     user: "${UID:-1000}:${GID:-1000}"
     profiles: [antes]
@@ -199,7 +199,7 @@ services:
     memswap_limit: 1g
 
   historico:
-    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA:-2027.1}
     container_name: jornada_dados_spark_historico
     user: "${UID:-1000}:${GID:-1000}"
     profiles: [historico]
