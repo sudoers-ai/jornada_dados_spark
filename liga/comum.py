@@ -143,3 +143,17 @@ def stages_do_app(caminho):
     for sid, _, _, _ in tasks_do_app(caminho):
         por_stage[sid] = por_stage.get(sid, 0) + 1
     return por_stage
+
+
+def stages_resumo(caminho):
+    """stage_id -> (n_tasks, total_registros_lidos, total_registros_shuffle), do diário.
+
+    Serve às provas dos chamados do dia a dia: distingue um job que embaralha o
+    conjunto inteiro de um que não embaralha, e um que lê o arquivo uma vez de
+    um que lê várias.
+    """
+    agg = {}
+    for sid, _dur, entrada, shuffle in tasks_do_app(caminho):
+        n, ent, shf = agg.get(sid, (0, 0, 0))
+        agg[sid] = (n + 1, ent + entrada, shf + shuffle)
+    return agg

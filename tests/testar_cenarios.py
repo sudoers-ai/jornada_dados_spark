@@ -44,7 +44,7 @@ def resto_fora_dos_chamados():
         d = os.path.join(RAIZ, base)
         if os.path.isdir(d):
             for nome in os.listdir(d):
-                if base == "saida" and re.match(r"j\d_", nome):
+                if base == "saida" and re.match(r"[jps]\d_", nome):
                     continue
                 if base == "dados" and nome == "chamados":
                     continue
@@ -133,14 +133,14 @@ def main():
                         print("  %s✅%s %s reprova a errada %s" % (V, F, c, os.path.basename(errada)))
             rodar("abrir", "0")
         sobra = [x for x in (resto_fora_dos_chamados() - resto_antes)]
-        if glob.glob(os.path.join(RAIZ, "saida", "j*_")) or any(True for _ in glob.glob(os.path.join(RAIZ, "saida", "j?_*"))):
+        if glob.glob(os.path.join(RAIZ, "saida", "[jps]*_")) or any(True for _ in glob.glob(os.path.join(RAIZ, "saida", "[jps]?_*"))):
             pass
         if resto_fora_dos_chamados() != resto_antes:
             falhou("-", "algo fora dos chamados mudou em saida/ ou dados/: " + ", ".join(sobra))
     finally:
         rodar("abrir", "0")
         for base in ("saida", "dados"):
-            for p in glob.glob(os.path.join(RAIZ, base, "j?_*")):
+            for p in glob.glob(os.path.join(RAIZ, base, "[jps]?_*")):
                 shutil.rmtree(p, ignore_errors=True)
         shutil.rmtree(os.path.join(RAIZ, "dados", "chamados"), ignore_errors=True)
         for nome in (".cenarios.json", "chamados"):
