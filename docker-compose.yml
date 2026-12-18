@@ -7,7 +7,7 @@
 #   worker1     um no do cluster: 2 nucleos e 1 GB para executores
 #   worker2     outro no, igual
 #   jupyter     JupyterLab, o driver dos seus jobs e as provas (make conferir)
-#   antes       o job antigo, em pandas, numa maquina de 2 GB (perfil "antes")
+#   antes       o job antigo, em pandas, numa maquina de 1 GB (perfil "antes")
 #   historico   o Spark History Server: a UI dos jobs que ja acabaram (perfil "historico")
 #
 # As imagens vem da FAMILIA da Jornada, travadas em liga.versao (liga-spark para
@@ -174,7 +174,7 @@ services:
       timeout: 5s
       retries: 60
 
-  # A maquina onde o job noturno sempre rodou: 2 GB de memoria, sem swap.
+  # A maquina onde o job noturno sempre rodou: 1 GB de memoria, sem swap.
   antes:
     image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
     container_name: jornada_dados_spark_antes
@@ -195,8 +195,8 @@ services:
       - ./ferramentas/.passwd:/etc/passwd:ro
     working_dir: /app
     networks: [spark_net]
-    mem_limit: 2g
-    memswap_limit: 2g
+    mem_limit: 1g
+    memswap_limit: 1g
 
   historico:
     image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}

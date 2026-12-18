@@ -1,1 +1,1 @@
-**Dica 2: o que está errado.** O job faz `.repartition(400)` antes de gravar. Cada partição vira um arquivo: 400 arquivos minúsculos. Para um resumo com poucas linhas (um por dia), isso é desperdício.
+**Dica 2: o que está errado.** O job faz `.repartition(400)` antes de gravar. Cada partição que recebe linhas vira um arquivo: com um resumo de 180 dias, são cerca de 180 arquivos minúsculos. Para um resumo com poucas linhas (um por dia), isso é desperdício.

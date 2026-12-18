@@ -102,10 +102,10 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 job:         ## roda um job seu no cluster (make job j=atividade_diaria)
 	@test -n "$(j)" || (echo "uso: make job j=<nome do arquivo em jobs/, sem .py>" && exit 1)
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) /opt/spark/bin/spark-submit jobs/$(j).py $(args)
+	@$(NO_JUPYTER) spark-submit jobs/$(j).py $(args)
 
-antes:       ## roda o job antigo em pandas, na máquina de 2 GB (make antes dias=7)
-	@$(DC) run --rm antes python3 antes/atividade_diaria.py $(dias)
+antes:       ## roda o job antigo em pandas, na máquina de 1 GB (make antes dias=7)
+	@$(DC) run --rm antes python3 antes/atividade_diaria.py $(dias) || { c=$$?; [ $$c -eq 137 ] && echo "  Killed: o job estourou a memória da máquina de 1 GB. É isto que o Spark resolve."; exit $$c; }
 
 historico:   ## sobe o Spark History Server (a UI dos jobs que já acabaram)
 	@$(DC) --profile historico up -d historico
@@ -156,7 +156,7 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 rodar:       ## roda um job seu no cluster (make rodar f=chamados/j1.py)
 	@test -n "$(f)" || (echo "uso: make rodar f=chamados/j1.py" && exit 1)
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) /opt/spark/bin/spark-submit $(f)
+	@$(NO_JUPYTER) spark-submit $(f)
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/esperar.sh

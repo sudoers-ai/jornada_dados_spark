@@ -13,7 +13,7 @@ import shutil
 import subprocess
 import sys
 
-from liga.comum import C, F, N, R, V, RAIZ, arquivos_bruto
+from liga.comum import C, F, N, R, V, RAIZ, tasks_da_leitura, ultimo_app
 from liga.etapas import DE_RESPOSTA, JOB, ULTIMA
 
 SPARK_SUBMIT = os.environ.get("SPARK_SUBMIT") or "spark-submit"
@@ -48,7 +48,7 @@ def gabarito(n):
             print("  (a etapa 2 lê o diário da etapa 1; rodando a etapa 1 antes...)")
             if _submit("atividade_diaria") != 0:
                 return 1
-        _escrever_resposta("02_tasks.txt", str(len(arquivos_bruto())))
+        _escrever_resposta("02_tasks.txt", str(tasks_da_leitura(ultimo_app("atividade_diaria"))))
         return 0
     if n == 8:
         _escrever_resposta("08_causa.txt", "shuffle")

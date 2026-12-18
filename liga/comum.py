@@ -145,6 +145,16 @@ def stages_do_app(caminho):
     return por_stage
 
 
+def tasks_da_leitura(caminho):
+    """Nº de tasks do stage que lê o CSV (o de mais registros lidos), do diário.
+
+    O Spark junta arquivos pequenos na mesma task, então o número NÃO é o de
+    arquivos: é o que o aluno vê no primeiro stage do histórico.
+    """
+    lido = [(ent, n) for n, ent, _shf in stages_resumo(caminho).values() if ent]
+    return max(lido)[1] if lido else None
+
+
 def stages_resumo(caminho):
     """stage_id -> (n_tasks, total_registros_lidos, total_registros_shuffle), do diário.
 

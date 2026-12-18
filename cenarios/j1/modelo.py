@@ -16,7 +16,7 @@ eventos = spark.read.csv("/app/dados/bruto/eventos", header=True, schema=ESQUEMA
 
 por_dia = eventos.groupBy(F.to_date("ts").alias("dia")).agg(F.count("*").alias("eventos"))
 
-# PROBLEMA: isto espalha a saída em 400 arquivos minúsculos.
+# PROBLEMA: isto espalha a saída em centenas de arquivos minúsculos.
 por_dia.repartition(400).write.mode("overwrite").parquet("/app/saida/j1_por_dia")
 
 spark.stop()

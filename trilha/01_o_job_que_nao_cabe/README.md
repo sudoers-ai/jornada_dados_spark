@@ -14,7 +14,7 @@ não precisa caber inteira na memória.
 ## Veja o problema
 
 ```bash
-make antes dias=7      # o job antigo, em pandas, numa máquina de 2 GB: 7 dias
+make antes dias=7      # o job antigo, em pandas, numa máquina de 1 GB: 7 dias
 make antes             # os 180 dias: ele morre por memória (Killed / OOM)
 ```
 
@@ -44,8 +44,8 @@ cluster.
 
 ## 🧠 Sua vez
 
-O Spark leu os mesmos dados que mataram o pandas, com os mesmos ~2 GB somados nos
-executores, e terminou. **Por que coube?** Escreva, com suas palavras, a diferença
+O Spark leu os mesmos dados que mataram o pandas, com executores de 1 GB cada, e
+terminou. **Por que coube?** Escreva, com suas palavras, a diferença
 entre "carregar tudo na memória" e "processar em pedaços (partições)".
 
 <!-- videos:inicio -->
