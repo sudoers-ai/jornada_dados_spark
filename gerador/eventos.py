@@ -22,7 +22,8 @@ import numpy as np
 import pyarrow as pa
 
 from gerador.liga_sudoers_gen import (CATEGORIAS, DIAS_HISTORICO, MODELOS_DISPOSITIVO, N_PESSOAS, SEMENTE,
-                                      UF_LEGITIMAS, _geo_da_uf, gerar_universo)
+                                      UF_LEGITIMAS, _geo_da_uf)
+from gerador.momento_loader import obter_universo
 
 HOJE = datetime(2026, 9, 1)
 DIAS = DIAS_HISTORICO
@@ -58,7 +59,7 @@ class Cadastro:
     """Quem sao os clientes e os produtos. Igual em todos os processos."""
 
     def __init__(self):
-        u = gerar_universo()
+        u = obter_universo()
         rng = np.random.default_rng([SEMENTE, 10_000])
         n = CLIENTES_NO_FIM
         modelos, ufs = np.array(MODELOS_DISPOSITIVO), np.array(UF_LEGITIMAS)
