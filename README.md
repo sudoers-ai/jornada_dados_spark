@@ -1,5 +1,7 @@
 # ⚡ Liga Sudoers — Processamento distribuído com Spark
 
+<!-- JORNADA_NOME: pendente -->
+
 > Parte da **Jornada de Dados**. Em
 > [`jornada_dados_ml`](https://github.com/sudoers-ai/jornada_dados_ml) o antifraude
 > vira um modelo. Aqui o assunto é **antes disso**: a Liga cresceu, e o job noturno
@@ -156,7 +158,7 @@ justifica com um número do diário do Spark.
 | `make cenario c=0` | desfaz os chamados abertos |
 
 > Quem é da Liga Sudoers abre os chamados pela **Jornada**, na tela **Meu
-> trabalho**, onde cada chamado tem relógio e vale 🪙 moedas da Liga.
+> trabalho**, onde cada chamado tem relógio e vale 🪙 tokens de conhecimento.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
