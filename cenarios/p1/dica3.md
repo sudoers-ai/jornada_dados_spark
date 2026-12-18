@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** A dimensão de clientes é pequena e cabe na memória de cada executor. Mande-a por broadcast: `eventos.join(F.broadcast(pessoas), "id_pessoa")` (e tire o `autoBroadcastJoinThreshold = -1`). Aí só a dimensão viaja, e os eventos não são mais embaralhados. O resultado é o mesmo.

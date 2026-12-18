@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O `atividade` é usado em duas ações: `atividade.count()` e `atividade...write(...)`. Como o Spark é preguiçoso e não guarda nada por conta própria, **cada ação refaz toda a linhagem**, relendo e reagregando o CSV do zero.

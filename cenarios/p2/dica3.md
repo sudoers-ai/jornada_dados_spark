@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Filtre pela própria coluna de partição: `eventos.filter(F.col("dia") >= "2026-08-01")`. Aí o Spark pula de cara as partições de março a julho e lê só as de agosto (*partition pruning*). O total não muda.

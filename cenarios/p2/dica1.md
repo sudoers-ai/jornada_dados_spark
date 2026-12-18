@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Suba o `make historico`, abra o job `chamado_p2` e veja os **registros lidos** (input). Se ele leu milhões (os seis meses), não houve poda de partição. A pasta `dados/parquet/eventos` tem subpastas `dia=...`: cada uma é uma partição.

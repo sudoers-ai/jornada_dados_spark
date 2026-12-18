@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Suba o `make historico` e abra o job `chamado_p1`. Procure o stage mais pesado e veja a coluna de **shuffle read**: ele está embaralhando os milhões de eventos. No plano da consulta (`.explain()`), você vê um `SortMergeJoin`.

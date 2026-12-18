@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Suba o `make historico`, abra o job `chamado_p3` e some os **registros lidos** (input) de todos os stages. Deu perto do **dobro** do total de eventos? Então o CSV foi lido duas vezes.

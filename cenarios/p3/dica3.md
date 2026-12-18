@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Guarde o resultado intermediário antes de usá-lo duas vezes: `atividade = atividade.cache()` (ou `.persist()`). A primeira ação materializa; a segunda lê do cache, sem reler o CSV. O resultado é o mesmo.

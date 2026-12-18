@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O filtro é `F.to_date("ts") >= "2026-08-01"`. O Spark não sabe que `to_date(ts)` é igual à coluna de partição `dia`, então **não poda nada** e lê todas as partições antes de filtrar.

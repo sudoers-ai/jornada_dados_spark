@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O script tem `.config("spark.sql.autoBroadcastJoinThreshold", -1)`. Isso **desliga o broadcast automático**: o Spark passa a juntar por *sort-merge*, embaralhando os dois lados pela chave — inclusive a tabela gigante de eventos.
