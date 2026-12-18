@@ -52,7 +52,7 @@ O Sênior decide entre caminhos e justifica com um número do diário.
 
 | | O chamado | O que há por trás | Resolvido quando |
 |---|---|---|---|
-| 🔴 s1 | O job só morre no fim do mês | data skew: `repartition` pela chave joga o parceiro numa task só | o resultado bate e a maior task deixa de destoar da mediana (salting) |
+| 🔴 s1 | O job só morre no fim do mês | data skew: `repartition` pela chave joga o parceiro numa task só | o resultado bate e nenhuma task sozinha carrega o parceiro inteiro (salting) |
 | 🔴 s2 | Juntaram tudo num arquivo e o job ficou lento | `coalesce(1)` antes do cálculo mata o paralelismo | o resultado bate, a saída tem poucos arquivos e a leitura volta a se dividir em tasks |
 | 🔴 s3 | O resumo mensal embaralha milhões de linhas à toa | um `distinct()` desnecessário embaralha o conjunto inteiro | o resultado bate e o maior embaralhamento cai para algumas dezenas de registros |
 
