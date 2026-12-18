@@ -64,3 +64,7 @@ aprofundar:
 artigos_aprofundar:
   Processamento massivo paralelo:
     - 5111ea82dfce
+
+# Desafio Bilingue: artigos em ingles (so ids), no fim de "Para aprofundar".
+desafio_bilingue:
+  - 66fec7ee8b6f
