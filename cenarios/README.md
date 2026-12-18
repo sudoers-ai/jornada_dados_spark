@@ -29,9 +29,9 @@ O motor fica em [`liga/cenarios.py`](../liga/cenarios.py); o estado do aluno, em
 
 | | O chamado | De |
 |---|---|---|
-| 🟢 j1 | O job noturno grava mil arquivos pequenos | Letícia, da plataforma de dados |
-| 🟢 j2 | O total de eventos dobrou depois da junção | Rafael, do time de BI |
-| 🟢 j3 | O relatório de compras está contando tudo | Camila, de produto |
+| 🟢 j1 | O job noturno grava mil arquivos pequenos | Mariana, da Plataforma de Dados |
+| 🟢 j2 | O total de eventos dobrou depois da junção | Bianca, de Dados & BI |
+| 🟢 j3 | O relatório de compras está contando tudo | Bruno, de Produto |
 
 ## Os três Pleno (diagnóstico)
 
@@ -40,9 +40,9 @@ causa no diário do Spark (`make historico`) antes de corrigir.
 
 | | O chamado | De |
 |---|---|---|
-| 🟡 p1 | A junção nova deixou tudo lento | Rafael, do time de BI |
-| 🟡 p2 | A consulta de agosto varre o histórico inteiro | Letícia, da plataforma de dados |
-| 🟡 p3 | O job lê o arquivo duas vezes | Camila, de produto |
+| 🟡 p1 | A junção nova deixou tudo lento | Bianca, de Dados & BI |
+| 🟡 p2 | A consulta de agosto varre o histórico inteiro | Mariana, da Plataforma de Dados |
+| 🟡 p3 | O job lê o arquivo duas vezes | Bruno, de Produto |
 
 > O p2 precisa do Parquet particionado da etapa 3 (`make gabarito e=3`).
 
@@ -52,9 +52,9 @@ O Sênior decide entre caminhos e justifica com um número do diário.
 
 | | O chamado | De |
 |---|---|---|
-| 🔴 s1 | O job só morre no fim do mês | Rafael, do time de BI |
-| 🔴 s2 | Juntaram tudo num arquivo e o job ficou lento | Letícia, da plataforma de dados |
-| 🔴 s3 | O resumo mensal embaralha milhões de linhas à toa | Camila, de produto |
+| 🔴 s1 | O job só morre no fim do mês | Bianca, de Dados & BI |
+| 🔴 s2 | Juntaram tudo num arquivo e o job ficou lento | Mariana, da Plataforma de Dados |
+| 🔴 s3 | O resumo mensal embaralha milhões de linhas à toa | Bruno, de Produto |
 
 ## Testar
 

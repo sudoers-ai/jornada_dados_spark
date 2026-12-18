@@ -8,6 +8,8 @@
 .cenarios.json
 # ambiente
 .env
+.liga.lock
+/ferramentas/.passwd.local
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

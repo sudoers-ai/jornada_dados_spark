@@ -15,17 +15,33 @@ DC    := docker compose
 NO_JUPYTER := $(DC) exec -T jupyter
 PY    := $(NO_JUPYTER) python3
 
+# as pecas comuns da familia (imagens + momento): instalar, atualizar,
+# restaurar-momento, conferir-momento, liga-momento-instalado. Esta disciplina
+# nao tem banco: o momento (a base canonica) vem num volume pela imagem
+# liga-dados; o cluster le dele para GERAR o clickstream. Por isso o "banco"
+# aponta o servico liga-dados e o momento e lido/conferido pelo momento_loader.
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+LIGA_CMD_MOMENTO   := $(DC) exec -T jupyter sh -c 'ls /momento 2>/dev/null | head -1'
+LIGA_CMD_CONFERIR  := $(DC) exec -T jupyter python3 -c "from gerador.momento_loader import diretorio_do_momento; import sys; sys.exit(0 if diretorio_do_momento() else 1)"
+include liga.mk
+
 # os containers rodam com o seu usuario (os arquivos salvos ficam seus)
 export UID := $(shell id -u)
 export GID := $(shell id -g)
 
+# o Spark precisa que o UID dos containers exista em /etc/passwd (no runner e
+# 1001, fora da imagem). Com UID 1000 vale ferramentas/.passwd (versionado);
+# com outro UID o scripts/passwd.sh gera ferramentas/.passwd.local. O erro dele
+# aparece na tela (nao e engolido); sem resposta, o compose cai no padrao.
+export PASSWD_ARQ := $(shell RUNUID=$(UID) RUNGID=$(GID) bash scripts/passwd.sh)
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_MASTER PORTA_JUPYTER PORTA_UI PORTA_HISTORICO
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+.PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico \
         enderecos job antes historico conferir progresso gabarito refazer testar-trilha testar-docs \
-        cenario dica cenarios rodar testar-cenarios
+        cenario dica cenarios rodar testar-cenarios testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -44,8 +60,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o cluster Spark e o JupyterLab, e gera os dados na primeira vez
-	$(DC) up -d --build
+subir: .liga.lock liga-aviso ## sobe o cluster Spark e o JupyterLab, e gera os dados na primeira vez
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
@@ -88,10 +104,10 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 job:         ## roda um job seu no cluster (make job j=atividade_diaria)
 	@test -n "$(j)" || (echo "uso: make job j=<nome do arquivo em jobs/, sem .py>" && exit 1)
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) /opt/spark/bin/spark-submit jobs/$(j).py $(args)
+	@$(NO_JUPYTER) spark-submit jobs/$(j).py $(args)
 
-antes:       ## roda o job antigo em pandas, na máquina de 2 GB (make antes dias=7)
-	@$(DC) run --rm antes python3 antes/atividade_diaria.py $(dias)
+antes:       ## roda o job antigo em pandas, na máquina de 1 GB (make antes dias=7)
+	@$(DC) run --rm antes python3 antes/atividade_diaria.py $(dias) || { c=$$?; [ $$c -eq 137 ] && echo "  Killed: o job estourou a memória da máquina de 1 GB. É isto que o Spark resolve."; exit $$c; }
 
 historico:   ## sobe o Spark History Server (a UI dos jobs que já acabaram)
 	@$(DC) --profile historico up -d historico
@@ -121,8 +137,10 @@ testar-trilha: ## (manutencao) roda o gabarito de todas as etapas, em ordem, e c
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py $(args)
 
-testar-docs: ## (manutencao) confere links, alvos make e arquivos citados na documentacao
+testar-docs: ## (manutencao) sentinela da familia + links, alvos make e arquivos citados
+	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
 cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
@@ -140,9 +158,34 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 rodar:       ## roda um job seu no cluster (make rodar f=chamados/j1.py)
 	@test -n "$(f)" || (echo "uso: make rodar f=chamados/j1.py" && exit 1)
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) /opt/spark/bin/spark-submit $(f)
+	@$(NO_JUPYTER) spark-submit $(f)
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(NO_JUPYTER) python3 tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+# -------------------------------------------------------- provas (publico/privado)
+# A etapa 3 (para_parquet) e pre-requisito do chamado p2 (le dados/parquet): a
+# prova aplica a trilha de referencia dessa etapa antes de abrir os chamados.
+testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@[ "$$CI" = "true" ] || [ "$$SIM" = "1" ] || { \
+	  echo ""; \
+	  echo "  Este teste apaga o seu trabalho: refaz por cima a saída da etapa 3 (dados/parquet/eventos)"; \
+	  echo "  e apaga as pastas dos seus chamados em saida/."; \
+	  echo "  Para rodar mesmo assim: SIM=1 make testar-sem-solucao"; \
+	  echo ""; exit 1; }
+	@$(MAKE) --no-print-directory subir
+	@bash scripts/esperar.sh
+	@$(PY) tests/testar_trilha.py --so-reprova
+	@$(PY) -m liga.gabarito 3
+	@$(NO_JUPYTER) python3 tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
+	@bash scripts/esperar.sh
+	@$(PY) tests/testar_trilha.py
+	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(NO_JUPYTER) python3 tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r

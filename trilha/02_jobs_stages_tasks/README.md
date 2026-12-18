@@ -21,7 +21,9 @@ Abra o endereço que ele mostrar, entre no job `atividade_diaria` e olhe o
 **primeiro stage** — o que **lê o CSV**. Quantas **tasks** ele teve?
 
 Essa é uma etapa de leitura: a sua prova é uma resposta que só você grava.
-Escreva o número de tasks em `respostas/02_tasks.txt` (só o número) e salve.
+Repare: são 180 arquivos de dia, mas o número de tasks **não** é 180. O Spark junta
+arquivos pequenos na mesma task, até ~128 MB cada, para não gastar uma task (e uma
+abertura de arquivo) por arquivo minúsculo. Escreva o número de tasks em `respostas/02_tasks.txt` (só o número) e salve.
 
 ## ✅ A prova
 
@@ -29,18 +31,21 @@ Escreva o número de tasks em `respostas/02_tasks.txt` (só o número) e salve.
 make conferir e=2
 ```
 
-A conferência compara a sua resposta com o que o Spark realmente fez: a leitura
-tem uma task por arquivo de dia. Se o seu número bate, você leu o diário certo.
+A conferência compara a sua resposta com o que o Spark realmente fez, lendo o número
+de tasks do primeiro stage no diário do seu job. Se o seu número bate, você leu o
+diário certo.
 
 ## 🧠 Sua vez
 
-A leitura teve uma task por arquivo. **Por quê?** E se os 180 arquivos fossem um
-só, muito grande — quantas tasks a leitura teria? Escreva a sua hipótese.
+A leitura teve bem menos tasks que os 180 arquivos. **Por quê?** E se os 180
+arquivos fossem um só, muito grande — quantas tasks a leitura teria? Escreva a sua
+hipótese.
 
-## 📺 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-Esta etapa é sobre a interface e o modelo de execução do Spark. O canal ainda não
-tem um vídeo só sobre isso — siga pelo roteiro e pela interface.
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg) — corte rápido
+<!-- videos:fim -->
 
 ## Travou?
 

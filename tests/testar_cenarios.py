@@ -26,7 +26,7 @@ from liga import cenarios                          # noqa: E402
 from liga.comum import R, V, F, C                  # noqa: E402
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
-SPARK_SUBMIT = "/opt/spark/bin/spark-submit"
+SPARK_SUBMIT = os.environ.get("SPARK_SUBMIT") or "spark-submit"
 
 
 def rodar(*args):

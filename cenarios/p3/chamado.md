@@ -1,6 +1,6 @@
 # O job lê o arquivo duas vezes
 
-**De:** Camila, de produto
+**De:** Bruno, de Produto
 
 > O job que monta a **atividade diária por cliente** (uma linha por cliente e
 > dia) está lendo o CSV de eventos **duas vezes**: uma para me dar o total de

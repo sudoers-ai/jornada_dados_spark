@@ -59,7 +59,7 @@ distribuídos.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~5 GB de RAM livres e ~3 GB de disco
+* [ ] ~5 GB de RAM livres e ~6 GB de disco (as ferramentas da Jornada ocupam ~2,3 GB)
 * [ ] Um navegador
 
 > Você não instala Spark, Java nem Python: tudo roda em containers.
@@ -79,6 +79,22 @@ comandos são digitados no terminal do Ubuntu (WSL)**, nunca no PowerShell.
 
 ---
 
+## Instalar
+
+Você vai precisar do Docker aberto. Só isso.
+
+1. `make instalar` — baixa as ferramentas prontas da Jornada (só na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
+
+Pronto. Comece pela primeira pasta da trilha.
+
+Dica: se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+
+---
+
 ## ▶️ Começando
 
 ```bash
@@ -86,6 +102,7 @@ cd ~
 git clone https://github.com/sudoers-ai/jornada_dados_spark.git
 cd jornada_dados_spark
 make verificar      # Docker, portas e memória
+make instalar       # baixa as ferramentas da Jornada (só na 1ª vez)
 make subir          # sobe o cluster e gera os dados (alguns minutos na 1ª vez)
 ```
 
@@ -180,12 +197,37 @@ cenarios/   os chamados do dia a dia       docs/  material de apoio
 
 ---
 
-## 📺 Aulas
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-A base é o curso [Montando Data Lake / Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI)
-e o [do Transacional ao Big Data](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT). Cada roteiro indica os vídeos da sua
-etapa. O canal ainda **não** tem vídeos dedicados ao Spark em si (stages, shuffle,
-AQE, skew, tuning): essas etapas seguem pelo roteiro e pela interface do Spark.
+Cortes rápidos sobre processamento distribuído.
+
+**Processamento distribuído em 1 minuto**
+
+- [Processamento Distribuído  A Nova Locomotiva da Humanidade](https://www.youtube.com/shorts/o0Tqy5DgRT0)
+- [Processamento de Dados  A Revolução Inesperada!](https://www.youtube.com/shorts/0UpuMBhJvbg)
+- [Web 2 0 e Processamento Distribuído  A Nova Era da Informação](https://www.youtube.com/shorts/BHZKU7glXS4)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+A base da disciplina são os cursos [Montando Data Lake / Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) e [do Transacional ao Big Data](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT). Aulas mais longas, para quem quer ir além da trilha.
+
+**Data lake e big data**
+
+- [Curso Data Lake para engenheiro de Dados](https://www.youtube.com/watch?v=mqGvqTOYmkI)
+- [Zonas Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk)
+- [Aula 17 -  Data Lake vs  DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
+
+**Processamento massivo paralelo**
+
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
+
+🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
+
+- [A little about massive parallel processing](https://medium.com/@aquino.vale/a-little-about-massive-parallel-processing-66fec7ee8b6f)
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube: isso ajuda e incentiva o trabalho.
 

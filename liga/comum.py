@@ -124,17 +124,26 @@ def ultimo_app(nome):
 
 
 def tasks_do_app(caminho):
-    """Lista de (stage_id, duracao_ms, registros_lidos, registros_shuffle) por task."""
-    tasks = []
+    """Lista de (stage_id, duracao_ms, registros_lidos, registros_shuffle) por task.
+
+    Conta como a Spark UI: só as tasks que terminaram com sucesso, uma por
+    partição de cada stage. Tentativas que falharam ou foram mortas, execuções
+    especulativas e o mesmo stage rodado de novo não somam (vale a última com
+    sucesso de cada par stage + índice).
+    """
+    por_particao = {}
     for ev in _eventos_do_arquivo(caminho):
         if ev.get("Event") != "SparkListenerTaskEnd":
             continue
         info = ev.get("Task Info", {})
+        if info.get("Failed") or info.get("Killed"):
+            continue
         m = ev.get("Task Metrics", {}) or {}
         shuffle = (m.get("Shuffle Read Metrics", {}) or {}).get("Total Records Read", 0)
         entrada = (m.get("Input Metrics", {}) or {}).get("Records Read", 0)
-        tasks.append((ev.get("Stage ID"), info.get("Duration", 0), entrada, shuffle))
-    return tasks
+        chave = (ev.get("Stage ID"), info.get("Index", info.get("Task ID")))
+        por_particao[chave] = (ev.get("Stage ID"), info.get("Duration", 0), entrada, shuffle)
+    return list(por_particao.values())
 
 
 def stages_do_app(caminho):
@@ -143,6 +152,16 @@ def stages_do_app(caminho):
     for sid, _, _, _ in tasks_do_app(caminho):
         por_stage[sid] = por_stage.get(sid, 0) + 1
     return por_stage
+
+
+def tasks_da_leitura(caminho):
+    """Nº de tasks do stage que lê o CSV (o de mais registros lidos), do diário.
+
+    O Spark junta arquivos pequenos na mesma task, então o número NÃO é o de
+    arquivos: é o que o aluno vê no primeiro stage do histórico.
+    """
+    lido = [(ent, n) for n, ent, _shf in stages_resumo(caminho).values() if ent]
+    return max(lido)[1] if lido else None
 
 
 def stages_resumo(caminho):

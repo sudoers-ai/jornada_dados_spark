@@ -1,6 +1,6 @@
 # Juntaram tudo num arquivo e o job ficou lento
 
-**De:** Letícia, da plataforma de dados
+**De:** Mariana, da Plataforma de Dados
 
 > Um colega resolveu o problema dos "mil arquivos pequenos" na saída de
 > **eventos por dia** e, de fato, agora sai um arquivo só. Mas o job, que usava
@@ -17,3 +17,11 @@
 3. Corrija o `chamados/s2.py`, rode de novo e confira: `make conferir c=s2`
 
 Juntar as partições cedo demais faz o cálculo inteiro passar por uma CPU só. **Decida onde juntar:** o cluster tem 4 núcleos; junte só no fim, para gravar poucos arquivos sem perder o paralelismo.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg) — corte rápido
+<!-- videos:fim -->

@@ -42,7 +42,10 @@ def ancoras(md):
     return {ancora(t) for t in re.findall(r"^#+ (.*)$", ler(md), re.M)}
 
 
-alvos = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+_mkfiles = ["Makefile"] + [f for f in ("liga.mk",) if os.path.isfile(os.path.join(RAIZ, f))]
+alvos = set()
+for _mk in _mkfiles:
+    alvos |= set(re.findall(r"^([a-zA-Z0-9_-]+):", ler(_mk), re.M))
 etapas = sorted(d for d in os.listdir(os.path.join(RAIZ, "trilha")) if re.match(r"\d\d_", d))
 ULTIMA = 8
 

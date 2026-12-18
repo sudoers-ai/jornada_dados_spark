@@ -1,6 +1,6 @@
 # O job noturno grava mil arquivos pequenos
 
-**De:** Letícia, da plataforma de dados
+**De:** Mariana, da Plataforma de Dados
 
 > O seu job que conta eventos por dia roda e dá o número certo, mas gravou
 > **centenas de arquivos minúsculos** em `saida/j1_por_dia`. O time de
@@ -17,3 +17,11 @@
 3. Confira: `make conferir c=j1`
 
 Não mude a conta: o número tem que continuar o mesmo. Mude só como a saída é gravada.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Engenharia de Dados  Domine o Armazenamento Distribuído!](https://www.youtube.com/shorts/Mih933R15Qc) — corte rápido
+<!-- videos:fim -->

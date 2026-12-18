@@ -34,14 +34,15 @@ Compare, na interface do Spark, uma contagem feita no CSV e a mesma feita no
 Parquet particionado, filtrando **um** dia. Qual leu menos bytes? Anote os dois
 números e a diferença.
 
-## 📺 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-Formatos de arquivo e zonas do data lake, no curso [do Transacional ao Big Data](https://www.youtube.com/playlist?list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT):
-
-- [Aula 05 - Ingestão e processamento](https://www.youtube.com/watch?v=Zf_tqpZoC0w&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT)
-- [Aula 06 - Zona Raw](https://www.youtube.com/watch?v=vztJ0ni4oY8&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT)
-- [Aula 11 - Delta e Parquet](https://www.youtube.com/watch?v=oZlhQDpP2o0&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT)
-- [Aula 12 - Formatos de arquivo (Parquet, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT)
+- [Engenharia de Dados  Domine o Armazenamento Distribuído!](https://www.youtube.com/shorts/Mih933R15Qc) — corte rápido
+- [Aula 05 - Ingestão Processamento](https://www.youtube.com/watch?v=Zf_tqpZoC0w)
+- [Aula 06 -  Zona Raw](https://www.youtube.com/watch?v=vztJ0ni4oY8)
+- [Aula 11 - Delta parquet](https://www.youtube.com/watch?v=oZlhQDpP2o0)
+- [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
+<!-- videos:fim -->
 
 ## Travou?
 

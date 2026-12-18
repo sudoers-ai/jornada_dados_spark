@@ -1,6 +1,6 @@
 # O job só morre no fim do mês
 
-**De:** Rafael, do time de BI
+**De:** Bianca, de Dados & BI
 
 > O job que conta **eventos por cliente** roda o mês todo sem problema, mas lá
 > pelo fim do mês ele **estoura a memória de um executor** e morre. Sempre o

@@ -1,6 +1,6 @@
 # O relatório de compras está contando tudo
 
-**De:** Camila, de produto
+**De:** Bruno, de Produto
 
 > Pedi quantas **compras** houve por categoria, e o número veio gigante — bem
 > maior que o total de compras do mês. Parece que o relatório está contando

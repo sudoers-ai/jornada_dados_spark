@@ -124,14 +124,22 @@ def etapa2(rel):
     try:
         n = int(r.split()[0])
     except ValueError:
-        rel.erro("respostas/02_tasks.txt: escreva só o número de tasks (ex.: 180), e li '%s'" % r[:40])
+        rel.erro("respostas/02_tasks.txt: escreva só o número de tasks (ex.: 12), e li '%s'" % r[:40])
         return
-    esperado = len(cm.arquivos_bruto())
+    caminho = cm.ultimo_app("atividade_diaria")
+    esperado = cm.tasks_da_leitura(caminho) if caminho else None
+    if esperado is None:
+        rel.erro("o diário não tem o job 'atividade_diaria' com a leitura do CSV",
+                 "faça a etapa 1 (make job j=atividade_diaria) antes")
+        return
+    arquivos = len(cm.arquivos_bruto())
     if n == esperado:
-        rel.ok("a leitura do CSV teve %d tasks, uma por arquivo de dia: você leu o diário certo" % n)
+        rel.ok("a leitura do CSV teve %d tasks para %d arquivos de dia (o Spark junta os arquivos pequenos): "
+               "você leu o diário certo" % (n, arquivos))
     else:
-        rel.erro("você respondeu %d, e a leitura teve %d tasks (uma por arquivo em dados/bruto/eventos)" % (n, esperado),
-                 "cada arquivo de dia vira uma partição de leitura, logo uma task")
+        rel.erro("você respondeu %d, e o 1º stage (a leitura do CSV) teve %d tasks" % (n, esperado),
+                 "olhe a coluna Tasks do primeiro stage no make historico; o Spark junta vários arquivos "
+                 "pequenos na mesma task, então não é um por arquivo")
 
 
 def etapa3(rel):
