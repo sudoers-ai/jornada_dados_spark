@@ -34,4 +34,4 @@ def conferir(aberto_em):
     if total == ref()["eventos"]:
         return [(False, "você contou os %s eventos, não as compras: filtre tipo_evento == 'compra'"
                  % cm.milhar(total))]
-    return [(False, "o total de compras deu %s, esperado %s" % (cm.milhar(total), cm.milhar(ref()["compras"])))]
+    return [(False, "o total de compras deu %s e ainda não bate com o total de compras dos dados" % cm.milhar(total))]
