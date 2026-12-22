@@ -1,6 +1,7 @@
 # ⚡ Liga Sudoers — Processamento distribuído com Spark
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «O trabalho que não cabe na máquina».** Você reescreve o job em Spark, num cluster, e aprende a ler, medir e consertar o processamento distribuído.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_spark) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**. Em
 > [`jornada_dados_ml`](https://github.com/sudoers-ai/jornada_dados_ml) o antifraude
