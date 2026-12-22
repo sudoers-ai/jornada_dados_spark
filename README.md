@@ -223,10 +223,6 @@ A base da disciplina são os cursos [Montando Data Lake / Big Data para Engenhei
 **Processamento massivo paralelo**
 
 - [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
-
-🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
-
-- [A little about massive parallel processing](https://medium.com/@aquino.vale/a-little-about-massive-parallel-processing-66fec7ee8b6f)
 <!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube: isso ajuda e incentiva o trabalho.
