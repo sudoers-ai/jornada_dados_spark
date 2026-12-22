@@ -87,6 +87,9 @@ for arq, texto in textos:
 # a resposta da trilha nao fica no repositorio publico: nem alvo make, nem
 # arquivo, nem a oferta dela nos textos
 _ALVO = "gabarito"
+# quem ja preencheu estes arquivos nao pode te-los mudados (o git pull abortaria):
+# a linha antiga que eles trazem continua tolerada, so ela e so neles
+_ANTIGAS = {"jobs/atividade_diaria.py": "Travou?    make %s e=1\n" % _ALVO}
 if re.search(r"^%s[\w-]*:" % _ALVO, open(os.path.join(RAIZ, "Makefile"), encoding="utf-8").read(), re.M):
     erros.append("Makefile: o alvo %s* nao volta ao repositorio publico" % _ALVO)
 for _pasta, _subs, _nomes in os.walk(RAIZ):
@@ -98,7 +101,7 @@ for _pasta, _subs, _nomes in os.walk(RAIZ):
             erros.append("%s: a resposta da trilha nao fica no repositorio publico" % _rel)
         elif _n.endswith((".md", ".py", ".sh", ".txt", ".ipynb")):
             with open(os.path.join(_pasta, _n), encoding="utf-8", errors="ignore") as _fh:
-                if "make " + _ALVO in _fh.read():
+                if "make " + _ALVO in _fh.read().replace(_ANTIGAS.get(_rel, ""), "", 1):
                     erros.append("%s: oferece make %s" % (_rel, _ALVO))
 
 # a secao de ajuda que o «Travou?» manda ler tem de existir no curso
