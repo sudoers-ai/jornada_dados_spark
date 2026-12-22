@@ -98,14 +98,19 @@ quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
 ## ▶️ Começando
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_spark.git
 cd jornada_dados_spark
 make verificar      # Docker, portas e memória
 make instalar       # baixa as ferramentas da Jornada (só na 1ª vez)
 make subir          # sobe o cluster e gera os dados (alguns minutos na 1ª vez)
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 No fim, `make subir` mostra os endereços:
 
