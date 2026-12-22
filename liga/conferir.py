@@ -64,7 +64,7 @@ class Rel:
 def travou(etapa):
     """As linhas para quem travou numa etapa, no lugar onde se oferecia a resposta."""
     return ("🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.",
-            "Leia o «Se deu errado» da etapa, rode make conferir e=%d para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia" % etapa,
+            "Leia o «FAQ» do curso, rode make conferir e=%d para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia" % etapa,
             "no privado ao entrar na Liga): cole essa saída e marque o Oráculo.",
             "Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.")
 
@@ -146,7 +146,7 @@ def etapa2(rel):
         rel.ok("a leitura do CSV teve %d tasks para %d arquivos de dia (o Spark junta os arquivos pequenos): "
                "você leu o diário certo" % (n, arquivos))
     else:
-        rel.erro("você respondeu %d, e o 1º stage (a leitura do CSV) teve %d tasks" % (n, esperado),
+        rel.erro("você respondeu %d, e não bate com o 1º stage (a leitura do CSV)" % n,
                  "olhe a coluna Tasks do primeiro stage no make historico; o Spark junta vários arquivos "
                  "pequenos na mesma task, então não é um por arquivo")
 

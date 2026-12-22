@@ -135,6 +135,7 @@ testar-trilha: ## (manutencao) confere a trilha inteira (completa so via testar-
 testar-docs: ## (manutencao) sentinela da familia + links, alvos make e arquivos citados
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@python3 tests/test_conferir_numero.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
