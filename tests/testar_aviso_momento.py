@@ -6,9 +6,7 @@
 O curso nao tem banco, entao o aviso nao pode mandar rodar o make conferir-momento
 (que responde sobre um banco fora do ar). Ele diz que os dados gerados aqui tem os
 mesmos numeros: com o momento montado (LIGA_MOMENTO_DIR), o teste confere isso
-tambem. Precisa do Faker; no ambiente do curso:
-
-    docker compose exec -T jupyter python3 tests/testar_aviso_momento.py
+tambem. Precisa do Faker, entao o make testar-docs o roda na imagem do curso.
 """
 import contextlib
 import io

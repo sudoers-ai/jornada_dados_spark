@@ -137,9 +137,10 @@ testar-trilha: ## (manutencao) roda o gabarito de todas as etapas, em ordem, e c
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py $(args)
 
-testar-docs: ## (manutencao) sentinela da familia + links, alvos make e arquivos citados
+testar-docs: ## (manutencao) sentinela da familia + links, alvos make e arquivos citados + aviso do momento
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@$(DC) run --rm --no-deps -T jupyter python3 tests/testar_aviso_momento.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
