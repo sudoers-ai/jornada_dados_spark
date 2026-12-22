@@ -112,6 +112,8 @@ make subir          # sobe o cluster e gera os dados (alguns minutos na 1ª vez)
 
 É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
+Já baixou em outra pasta e ainda não clicou em **Instalar**? Mova a pasta do curso para `~/jornada` e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
+
 No fim, `make subir` mostra os endereços:
 
 | Serviço | Endereço | O que é |
