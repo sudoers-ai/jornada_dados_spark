@@ -145,6 +145,10 @@ def obter_universo(semente=SEMENTE_MOMENTO, n_pedidos=N_PEDIDOS_MOMENTO):
     """Le o momento congelado quando ele esta montado e os parametros sao os
     do momento canonico; senao, gera (ex.: tamanho de universo customizado)."""
     diretorio = diretorio_do_momento()
+    pedido = os.environ.get("LIGA_MOMENTO_DIR") or os.environ.get("MOMENTO_DIR")
+    if pedido and not diretorio:
+        print("  AVISO: o momento não está em %s, então os dados serão gerados aqui. "
+              "Confira com: make conferir-momento" % pedido)
     if diretorio and semente == SEMENTE_MOMENTO and n_pedidos == N_PEDIDOS_MOMENTO:
         print("  (lendo o momento congelado em %s)" % diretorio)
         return carregar_universo(diretorio)
