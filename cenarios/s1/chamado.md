@@ -8,7 +8,7 @@
 > termina, está certo. O script é o `chamados/s1.py`. Faça o trabalho se
 > distribuir, para o job não depender de um executor só.
 
-**Está resolvido quando:** `saida/s1_por_cliente` traz os mesmos eventos por cliente e, no diário, **a maior task deixa de destoar da mediana** (o trabalho da chave pesada se dividiu).
+**Está resolvido quando:** `saida/s1_por_cliente` traz os mesmos eventos por cliente e, no diário, **a maior task deixa de carregar o cliente pesado inteiro**: nenhuma task sozinha lê mais registros do que ele tem de eventos.
 
 ## Como resolver
 
