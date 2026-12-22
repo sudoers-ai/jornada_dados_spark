@@ -19,7 +19,7 @@ O motor fica em [`liga/cenarios.py`](../liga/cenarios.py); o estado do aluno, em
 ## As regras
 
 * **Nenhum atalho resolve.** O defeito fica numa peça nova (o job do chamado, ou
-  um arquivo que o cenário cria), que nem o `make gabarito` nem o `make carregar` consertam.
+  um arquivo que o cenário cria), que o `make carregar` não conserta.
 * **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 * **A conferência lê a SAÍDA do seu job** (Parquet, com pyarrow), não o código.
 * **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens de conhecimento são da Jornada.
@@ -44,7 +44,7 @@ causa no diário do Spark (`make historico`) antes de corrigir.
 | 🟡 p2 | A consulta de agosto varre o histórico inteiro | Mariana, da Plataforma de Dados |
 | 🟡 p3 | O job lê o arquivo duas vezes | Bruno, de Produto |
 
-> O p2 precisa do Parquet particionado da etapa 3 (`make gabarito e=3`).
+> O p2 precisa do Parquet particionado da etapa 3.
 
 ## Os três Sênior (decisão e trade-off)
 

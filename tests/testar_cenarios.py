@@ -95,6 +95,11 @@ def main():
             if cod == 0:
                 falhou(c, "a conferência passou com o chamado fechado")
             cod, ultima = rodar("abrir", c)
+            # o p2 lê a saída da etapa 3; sem ela (prova sem solução) não há o que abrir
+            if (cod != 0 and c == "p2" and not solucoes
+                    and not os.path.isdir(os.path.join(RAIZ, "dados", "parquet", "eventos"))):
+                print("  %s·  p2 pulado: depende da saída da etapa 3 (só na prova com solução)%s" % (C, F))
+                continue
             if cod != 0:
                 falhou(c, "não abriu: " + ultima)
                 continue

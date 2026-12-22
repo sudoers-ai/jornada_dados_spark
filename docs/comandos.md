@@ -34,7 +34,6 @@ Todo `make` é um atalho para comandos `docker`. A lista completa: `make ajuda`.
 | `make conferir e=4` | confere uma etapa, item por item |
 | `make conferir` | confere todas |
 | `make progresso` | o seu placar na trilha |
-| `make gabarito e=4` | roda por você o job pronto da etapa |
 | `make refazer e=4` | apaga a sua saída da etapa para refazer |
 
 ## Chamados do dia a dia

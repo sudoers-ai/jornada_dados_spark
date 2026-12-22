@@ -4,7 +4,7 @@ Funções comuns da disciplina: cores, leitura das SAÍDAS dos seus jobs
 (Parquet, com pyarrow) e leitura do DIÁRIO do Spark (o event log).
 
 Nada aqui sobe uma SparkSession: a conferência só LÊ o que os seus jobs
-gravaram. Os jobs é que rodam no cluster (make job / make gabarito).
+gravaram. Os jobs é que rodam no cluster (make job).
 """
 import glob
 import json

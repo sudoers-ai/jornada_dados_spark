@@ -52,7 +52,7 @@ distribuídos.
 3. **Toda etapa termina com uma prova.** Os dados e a semente são fixos: o
    repositório sabe o número certo e aponta a causa quando o seu é diferente.
 4. **Um placar mostra o avanço**: `make progresso`.
-5. **Travou?** `make gabarito e=N` roda o job pronto da etapa.
+5. 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 
@@ -187,7 +187,6 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 ```text
 trilha/     o roteiro passo a passo de cada etapa
 jobs/       os seus jobs em PySpark (você edita aqui)
-gabarito/   os jobs prontos (o make gabarito roda estes)
 liga/       o código da disciplina (conferência, trilha, chamados)
 gerador/    o universo da Liga Sudoers (mesmo gerador e semente dos outros repositórios)
 carga/      gera o clickstream em dados/bruto

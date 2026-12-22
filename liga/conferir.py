@@ -64,8 +64,7 @@ class Rel:
 def _precisa_saida(rel, nome, etapa):
     if not cm.existe_saida(nome):
         rel.erro("falta a saída saida/%s" % nome,
-                 "rode o job desta etapa: make job j=%s" % nome,
-                 "travou? make gabarito e=%d roda o job pronto" % etapa)
+                 "rode o job desta etapa: make job j=%s" % nome)
         return None
     return cm.ler_saida(nome)
 
@@ -92,7 +91,7 @@ def _diario_rodou(rel, appnome):
         rel.ok("o diário do Spark registra o job '%s' (ele rodou no cluster)" % appnome)
     else:
         rel.erro("o diário não tem nenhum job '%s' encerrado" % appnome,
-                 "rode make job j=%s (ou make gabarito) com o cluster no ar" % appnome)
+                 "rode make job j=%s com o cluster no ar" % appnome)
     return caminho
 
 
@@ -147,8 +146,7 @@ def etapa3(rel):
     caminho = os.path.join(RAIZ, rel_caminho)
     if not os.path.isdir(caminho):
         rel.erro("falta a pasta %s" % rel_caminho,
-                 "rode o job desta etapa: make job j=para_parquet",
-                 "travou? make gabarito e=3")
+                 "rode o job desta etapa: make job j=para_parquet")
         return
     parts = cm.particoes(rel_caminho)
     _igual(rel, len(parts), ref()["dias"], "partições dia=... (uma por dia)")

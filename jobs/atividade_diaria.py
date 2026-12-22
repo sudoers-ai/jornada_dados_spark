@@ -7,7 +7,6 @@ Grave em /app/saida/atividade_diaria.
 
 Rode com:  make job j=atividade_diaria
 Confira:   make conferir e=1
-Travou?    make gabarito e=1
 """
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F

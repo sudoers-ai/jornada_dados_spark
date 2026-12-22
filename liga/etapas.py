@@ -6,7 +6,7 @@ As etapas 2 e 8 são de leitura/diagnóstico: a prova é uma RESPOSTA que só
 você grava (em respostas/), e não um job que grava uma saída em Parquet.
 """
 
-# (número, nome curto, pasta em trilha/, nome do job em jobs/ e gabarito/)
+# (número, nome curto, pasta em trilha/, nome do job em jobs/)
 ETAPAS = [
     (0, "Ambiente",                   "",                            None),
     (1, "O job que não cabe",         "01_o_job_que_nao_cabe",       "atividade_diaria"),

@@ -16,7 +16,7 @@ MES = "2026-08"
 def abrir():
     if not os.path.isdir(PARQUET):
         raise Recusa("falta o Parquet particionado (dados/parquet/eventos). "
-                     "Faça a etapa 3 antes: make gabarito e=3")
+                     "Faça a etapa 3 antes")
     shutil.rmtree(SAIDA, ignore_errors=True)
 
 

@@ -40,7 +40,7 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 export PORTA_MASTER PORTA_JUPYTER PORTA_UI PORTA_HISTORICO
 
 .PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico \
-        enderecos job antes historico conferir progresso gabarito refazer testar-trilha testar-docs \
+        enderecos job antes historico conferir progresso refazer testar-trilha testar-docs \
         cenario dica cenarios rodar testar-cenarios testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
@@ -123,17 +123,12 @@ progresso:   ## o seu placar: o que já está pronto na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -m liga.trilha status
 
-gabarito:    ## roda por você o job de uma etapa (make gabarito e=4)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
-	@bash scripts/esperar.sh
-	@$(PY) -m liga.gabarito $(e)
-
 refazer:     ## apaga a sua saída de uma etapa para refazer (make refazer e=4)
 	@test -n "$(e)" || (echo "uso: make refazer e=<numero da etapa>" && exit 1)
-	@$(PY) -m liga.gabarito --refazer $(e)
+	@$(PY) -m liga.refazer $(e)
 
 # -------------------------------------------------------------- manutencao
-testar-trilha: ## (manutencao) roda o gabarito de todas as etapas, em ordem, e confere
+testar-trilha: ## (manutencao) confere a trilha inteira (completa so via testar-com-solucao)
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py $(args)
 
@@ -166,19 +161,18 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@$(NO_JUPYTER) python3 tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
 
 # -------------------------------------------------------- provas (publico/privado)
-# A etapa 3 (para_parquet) e pre-requisito do chamado p2 (le dados/parquet): a
-# prova aplica a trilha de referencia dessa etapa antes de abrir os chamados.
+# A etapa 3 (para_parquet) e pre-requisito do chamado p2 (le dados/parquet): sem a
+# saida dela (prova publica) o p2 e pulado; a prova com solucao o testa.
 testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
 	@[ "$$CI" = "true" ] || [ "$$SIM" = "1" ] || { \
 	  echo ""; \
-	  echo "  Este teste apaga o seu trabalho: refaz por cima a saída da etapa 3 (dados/parquet/eventos)"; \
-	  echo "  e apaga as pastas dos seus chamados em saida/."; \
+	  echo "  Este teste apaga o seu trabalho:"; \
+	  echo "  apaga as pastas dos seus chamados em saida/."; \
 	  echo "  Para rodar mesmo assim: SIM=1 make testar-sem-solucao"; \
 	  echo ""; exit 1; }
 	@$(MAKE) --no-print-directory subir
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py --so-reprova
-	@$(PY) -m liga.gabarito 3
 	@$(NO_JUPYTER) python3 tests/testar_cenarios.py
 	@$(MAKE) --no-print-directory testar-docs
 
@@ -186,6 +180,6 @@ testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as e
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
-	@$(PY) tests/testar_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(PY) tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python3 tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
