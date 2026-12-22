@@ -77,7 +77,7 @@ def main():
         erros.append("%s: %s" % (c, texto))
         print("  %s❌ %s: %s%s" % (R, c, texto, F))
 
-    tem = []
+    tem, pulados = [], []
     try:
         rodar("abrir", "0")
         resto_antes = resto_fora_dos_chamados()
@@ -99,6 +99,7 @@ def main():
             if (cod != 0 and c == "p2" and not solucoes
                     and not os.path.isdir(os.path.join(RAIZ, "dados", "parquet", "eventos"))):
                 print("  %s·  p2 pulado: depende da saída da etapa 3 (só na prova com solução)%s" % (C, F))
+                pulados.append(c)
                 continue
             if cod != 0:
                 falhou(c, "não abriu: " + ultima)
@@ -165,7 +166,7 @@ def main():
     if erros:
         print("%s❌ %d problema(s) nos chamados.%s" % (R, len(erros), F))
         return 1
-    print("%s✅ %d chamado(s) testados%s.%s" % (V, len(tem), " com as soluções" if solucoes else "", F))
+    print("%s✅ %d chamado(s) testados%s.%s" % (V, len(tem) - len(pulados), " com as soluções" if solucoes else "", F))
     return 0
 
 

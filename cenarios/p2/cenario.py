@@ -6,7 +6,7 @@ import shutil
 
 import liga.comum as cm
 from liga.cenarios import Recusa
-from liga.conferir import ref
+from liga.conferir import ref, travou
 
 SAIDA = os.path.join(cm.RAIZ, "saida", "p2_agosto")
 PARQUET = os.path.join(cm.RAIZ, "dados", "parquet", "eventos")
@@ -16,7 +16,7 @@ MES = "2026-08"
 def abrir():
     if not os.path.isdir(PARQUET):
         raise Recusa("falta o Parquet particionado (dados/parquet/eventos). "
-                     "Faça a etapa 3 antes")
+                     "Faça a etapa 3 antes.\n" + "\n".join(travou(3)))
     shutil.rmtree(SAIDA, ignore_errors=True)
 
 

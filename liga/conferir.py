@@ -61,10 +61,19 @@ class Rel:
         self.linhas.append("  %sℹ️  %s%s" % (C, texto, F))
 
 
+def travou(etapa):
+    """As linhas para quem travou numa etapa, no lugar onde se oferecia a resposta."""
+    return ("🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.",
+            "Leia o «Se deu errado» da etapa, rode make conferir e=%d para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia" % etapa,
+            "no privado ao entrar na Liga): cole essa saída e marque o Oráculo.",
+            "Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.")
+
+
 def _precisa_saida(rel, nome, etapa):
     if not cm.existe_saida(nome):
         rel.erro("falta a saída saida/%s" % nome,
-                 "rode o job desta etapa: make job j=%s" % nome)
+                 "rode o job desta etapa: make job j=%s" % nome,
+                 *travou(etapa))
         return None
     return cm.ler_saida(nome)
 
@@ -85,13 +94,14 @@ def _igual(rel, achado, esperado, texto):
         rel.erro("%s: deu %s, esperado %s" % (texto, cm.milhar(achado), cm.milhar(esperado)))
 
 
-def _diario_rodou(rel, appnome):
+def _diario_rodou(rel, appnome, etapa):
     caminho = cm.ultimo_app(appnome)
     if caminho:
         rel.ok("o diário do Spark registra o job '%s' (ele rodou no cluster)" % appnome)
     else:
         rel.erro("o diário não tem nenhum job '%s' encerrado" % appnome,
-                 "rode make job j=%s com o cluster no ar" % appnome)
+                 "rode make job j=%s com o cluster no ar" % appnome,
+                 *travou(etapa))
     return caminho
 
 
@@ -107,7 +117,7 @@ def etapa1(rel):
     _igual(rel, cm.soma(t, "eventos"), ref()["eventos"], "soma de eventos")
     _igual(rel, cm.soma(t, "compras"), ref()["compras"], "soma de compras")
     _igual(rel, cm.soma(t, "duracao_ms"), ref()["duracao_ms"], "soma da duração (ms)")
-    _diario_rodou(rel, "atividade_diaria")
+    _diario_rodou(rel, "atividade_diaria", 1)
 
 
 def etapa2(rel):
@@ -146,7 +156,8 @@ def etapa3(rel):
     caminho = os.path.join(RAIZ, rel_caminho)
     if not os.path.isdir(caminho):
         rel.erro("falta a pasta %s" % rel_caminho,
-                 "rode o job desta etapa: make job j=para_parquet")
+                 "rode o job desta etapa: make job j=para_parquet",
+                 *travou(3))
         return
     parts = cm.particoes(rel_caminho)
     _igual(rel, len(parts), ref()["dias"], "partições dia=... (uma por dia)")
