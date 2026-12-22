@@ -137,6 +137,7 @@ testar-docs: ## (manutencao) sentinela da familia + links, alvos make e arquivos
 	@python3 tests/conferir_docs.py
 	@python3 tests/test_conferir_numero.py
 	@python3 tests/test_arquivos_do_aluno.py
+	@python3 tests/test_aviso_gabarito.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
@@ -185,3 +186,8 @@ testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as e
 	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(PY) tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python3 tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
+
+# atalho antigo, ainda citado em arquivos que o aluno ja tem: so avisa. Fica por ultimo.
+.PHONY: gabarito
+gabarito:
+	@echo "O gabarito não vem com o curso. Travou? Leia o Travou? do README."

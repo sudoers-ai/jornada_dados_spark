@@ -90,8 +90,21 @@ _ALVO = "gabarito"
 # quem ja preencheu estes arquivos nao pode te-los mudados (o git pull abortaria):
 # a linha antiga que eles trazem continua tolerada, so ela e so neles
 _ANTIGAS = {"jobs/atividade_diaria.py": "Travou?    make %s e=1\n" % _ALVO}
-if re.search(r"^%s[\w-]*:" % _ALVO, open(os.path.join(RAIZ, "Makefile"), encoding="utf-8").read(), re.M):
-    erros.append("Makefile: o alvo %s* nao volta ao repositorio publico" % _ALVO)
+# os arquivos que o aluno ja tem ainda citam o atalho antigo: o Makefile responde
+# com um aviso e nada mais. O bloco tem de ser exatamente este e o ultimo do
+# arquivo (nada entra na receita); qualquer outra regra de gabarito reprova.
+_AVISO = ('\n.PHONY: gabarito\ngabarito:\n'
+          '\t@echo "O gabarito não vem com o curso. Travou? Leia o Travou? do README."\n')
+with open(os.path.join(RAIZ, "Makefile"), encoding="utf-8") as _fh:
+    _regras = _fh.read()
+if not _regras.endswith(_AVISO):
+    erros.append("Makefile: falta o aviso do atalho antigo, sem nada a mais, no fim do arquivo")
+_regras = _regras.replace(_AVISO, "\n", 1)
+for _mk in sorted(f for f in os.listdir(RAIZ) if f.endswith(".mk")):
+    with open(os.path.join(RAIZ, _mk), encoding="utf-8") as _fh:
+        _regras += "\n" + _fh.read()
+if re.search(r"^(?!\t)[^#\n=]*gabarit[o][^\n=]*:", _regras, re.M):
+    erros.append("Makefile: o alvo de gabarito voltou ao curso")
 for _pasta, _subs, _nomes in os.walk(RAIZ):
     _subs[:] = [s for s in _subs if s not in (".git", "__pycache__", "saida", "trabalho",
                                               "chamados", "dados", "carga", "tests")]
