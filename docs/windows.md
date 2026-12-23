@@ -28,17 +28,22 @@ Docker (o cluster Spark usa cerca de 4 GB).
 
 Abra o **Ubuntu** (menu Iniciar). O `make`, o `git` e o `docker` rodam aí.
 
+Digite uma linha de cada vez:
+
 ```bash
 sudo apt update && sudo apt install -y make git
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_spark.git
 cd jornada_dados_spark
 make verificar
 ```
 
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
+
 ## Guarde o projeto DENTRO do Ubuntu
 
-Clone em `~` (a pasta do Ubuntu), e **não** em `/mnt/c/...` (o disco do Windows):
+Clone em `~/jornada` (dentro do Ubuntu), e **não** em `/mnt/c/...` (o disco do Windows):
 dentro do Ubuntu os arquivos são muito mais rápidos, e o Spark grava bastante.
 
 ## Problemas comuns
