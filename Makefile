@@ -138,6 +138,7 @@ testar-docs: ## (manutencao) sentinela da familia + links, alvos make e arquivos
 	@python3 tests/test_conferir_numero.py
 	@python3 tests/test_arquivos_do_aluno.py
 	@python3 tests/test_aviso_gabarito.py
+	@python3 tests/test_recusa.py
 	@$(DC) run --rm --no-deps -T jupyter python3 tests/testar_aviso_momento.py
 	@$(MAKE) --no-print-directory conferir-videos
 
