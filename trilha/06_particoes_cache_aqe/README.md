@@ -42,4 +42,4 @@ tabela de 50 milhões de linhas, um arquivo só ainda seria boa ideia? Explique.
 
 ## Travou?
 
-`make gabarito e=6` roda o job pronto.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «FAQ» do curso, rode `make conferir e=6` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.

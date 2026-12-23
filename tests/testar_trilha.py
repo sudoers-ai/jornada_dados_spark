@@ -14,7 +14,6 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
-from liga import gabarito                        # noqa: E402
 from liga.comum import R, V, F                   # noqa: E402
 from liga.conferir import examinar               # noqa: E402
 from liga.etapas import ULTIMA                    # noqa: E402
@@ -42,6 +41,7 @@ def so_reprova():
 def main():
     if "--so-reprova" in sys.argv:
         return so_reprova()
+    from liga import gabarito  # só existe na prova privada
     erros = []
     for n in range(1, ULTIMA + 1):
         print("\n=== etapa %d ===" % n)

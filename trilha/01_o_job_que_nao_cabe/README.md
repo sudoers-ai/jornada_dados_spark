@@ -59,4 +59,4 @@ entre "carregar tudo na memória" e "processar em pedaços (partições)".
 
 ## Travou?
 
-`make gabarito e=1` roda o job pronto. Leia-o, entenda e siga.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «FAQ» do curso, rode `make conferir e=1` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
